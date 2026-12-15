@@ -97,6 +97,8 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
 .item h3{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.4;letter-spacing:-.005em}
 .item h3 .org{font-weight:400;color:var(--muted)}
 .item p{margin:.5rem 0 0;color:#333;font-size:1rem}
+.pts{list-style:disc;margin:.5rem 0 0;padding:0 0 0 1.1rem;color:#333;font-size:1rem;display:grid;gap:.3rem}
+.pts li::marker{color:var(--accent)}
 .tools{margin:.75rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;font-size:.8125rem;color:var(--accent);font-weight:500}
 .tools li{padding:.15rem .55rem;border-radius:4px;background:#eef2fd}
 
@@ -156,7 +158,7 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
     <section id="about" class="about" role="tabpanel" aria-labelledby="t-about" tabindex="0">
       <h2 id="about-h">About</h2>
       <p>I started at <strong>Island Health</strong> in 2024, tracking incident tickets through an EHR Go-Live while clinicians moved onto the new system. Over the next year I supported order-entry activations at Royal Jubilee and Victoria General Hospital, and built the Power BI reports leadership used to decide which physician education sessions to change.</p>
-      <p>Since then I've been the developer behind a <strong>Moodle learning platform</strong> with learners in four countries, and I built an <strong>AWS dashboard</strong> that watches 16 poultry barns. I finish my BSc in Computer Science and Health Information Science at UVic in August 2026.</p>
+      <p>Since then I've been the developer behind a <strong>Moodle learning platform</strong> with learners in four countries, and I built an <strong>AWS dashboard</strong> that watches 20 poultry barns. I finish my BSc in Computer Science and Health Information Science at UVic in August 2026.</p>
     </section>
 
     <section id="experience" role="tabpanel" aria-labelledby="t-experience" tabindex="0" hidden>
@@ -166,15 +168,15 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
           <span class="when">Sep 2024 – Present</span>
           <div>
             <h3>System Developer <span class="org">· The Code Brokers (Funeral Learning Hub)</span></h3>
-            <p>I run a Moodle LMS for learners in New Zealand, the UK, Australia and the US, with roles and course access set per region. I built an Oracle APEX dashboard for CPD credit, SQL reports on time-on-course, an AI assistant inside Moodle and a Jira Cloud integration.</p>
+            <ul class="pts"><li>Run a Moodle LMS for learners in NZ, the UK, Australia and the US</li><li>Set up roles and course access per region</li><li>Built an Oracle APEX dashboard for CPD credit and SQL time-on-course reports</li><li>Added an AI assistant inside Moodle and a Jira Cloud integration</li></ul>
             <ul class="tools" aria-label="Tools"><li>Moodle</li><li>Oracle APEX</li><li>SQL</li><li>Jira Cloud</li></ul>
           </div>
         </li>
         <li class="item">
-          <span class="when">Sep 2025 – Jan 2026</span>
+          <span class="when">Sep 2025 – Present</span>
           <div>
             <h3>Software Developer <span class="org">· Farmcrest Foods</span></h3>
-            <p>On the Robotics and AI Dataset team, I built and deployed a barn monitoring dashboard that turned live drinker, feeder and bird data into trend charts and alerts, replacing manual checks. Every backend change shipped behind a versioned Lambda release we could roll back to.</p>
+            <ul class="pts"><li>Built and deployed a barn monitoring dashboard on the Robotics and AI Dataset team</li><li>Turned live drinker, feeder and bird data into trend charts and alerts</li><li>Replaced manual barn checks</li><li>Shipped every backend change as a versioned Lambda release</li></ul>
             <ul class="tools" aria-label="Tools"><li>React</li><li>AWS Lambda</li><li>API Gateway</li><li>DynamoDB</li><li>IoT Core</li><li>Node-RED</li></ul>
           </div>
         </li>
@@ -182,7 +184,7 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
           <span class="when">Jan – Apr 2025</span>
           <div>
             <h3>Co-op Analyst, Provider Experience <span class="org">· Island Health</span></h3>
-            <p>Built Excel and Power BI dashboards from physician engagement data. I also wrote the VBA that replaced a manual weekly data update, and helped office assistants and providers get into EMR Connect.</p>
+            <ul class="pts"><li>Built Excel and Power BI dashboards from physician engagement data</li><li>Wrote VBA that replaced a manual weekly data update</li><li>Helped office assistants and providers get into EMR Connect</li></ul>
             <ul class="tools" aria-label="Tools"><li>Power BI</li><li>Excel</li><li>VBA</li></ul>
           </div>
         </li>
@@ -190,14 +192,14 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
           <span class="when">Sep – Dec 2024</span>
           <div>
             <h3>Co-op Analyst, Office of the CMIO <span class="org">· Island Health</span></h3>
-            <p>Supported Clinical Documentation and Computerized Physician Order Entry activations at Royal Jubilee and Victoria General Hospital. Tracked scheduling and budget for the Chief Medical Information Officer's office and reorganised its shared files.</p>
+            <ul class="pts"><li>Supported Clinical Documentation and CPOE activations at Royal Jubilee and Victoria General</li><li>Tracked scheduling and budget for the CMIO's office</li><li>Reorganised the office's shared files</li></ul>
           </div>
         </li>
         <li class="item">
           <span class="when">May – Sep 2024</span>
           <div>
             <h3>Junior Project Analyst, Go-Live Support <span class="org">· Island Health</span></h3>
-            <p>Logged and routed incident tickets in Jira and ServiceNow during a major EHR Go-Live, and took calls from clinical staff over Webex. During the global CrowdStrike outage I helped restore devices so staff could get back on.</p>
+            <ul class="pts"><li>Logged and routed incident tickets in Jira and ServiceNow during a major EHR Go-Live</li><li>Took calls from clinical staff over Webex</li><li>Helped restore devices during the global CrowdStrike outage</li></ul>
             <ul class="tools" aria-label="Tools"><li>Jira</li><li>ServiceNow</li><li>Cerner PowerChart</li><li>Confluence</li></ul>
           </div>
         </li>
@@ -211,7 +213,7 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
           <span class="when">2025</span>
           <div>
             <h3>Barn monitoring dashboard <span class="org">· Farmcrest Foods</span></h3>
-            <p>A React dashboard on S3 for 16 poultry barns. A Node.js Lambda behind API Gateway pulls seven days of readings from DynamoDB into trend charts, a flock uniformity figure and stale-data warnings.</p>
+            <p>A React dashboard on S3 for 20 poultry barns. A Node.js Lambda behind API Gateway pulls seven days of readings from DynamoDB into trend charts, a flock uniformity figure and stale-data warnings.</p>
             <ul class="tools" aria-label="Tools"><li>React</li><li>Node.js</li><li>AWS</li><li>DynamoDB</li></ul>
           </div>
         </li>
