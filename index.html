@@ -5,401 +5,316 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
 <title>Minh Ha · Healthcare IT &amp; Systems</title>
-<meta name="description" content="Minh Ha — healthcare IT analyst and developer in Victoria, BC.">
-<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Minh Ha, healthcare IT analyst and developer in Victoria, BC.">
 <style>
-@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/big-shoulders-display-latin.woff2") format("woff2")}
-@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/barlow-400-latin.woff2") format("woff2")}
-@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/barlow-700-latin.woff2") format("woff2")}
-
 :root{
-  --steel-hi:#c9ced3; --steel:#aab1b8; --steel-lo:#9ba3aa; --ink:#14171a; --ink-soft:#252a2f;
-  --flap:#121416; --flap-2:#1c1f22; --paint:#f3f0e6; --paint-dim:#a9a69c;
-  --amber:#ffb627; --amber-deep:#9a6a00; --rivet:#6f777f;
-  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
-  --body:"Barlow",system-ui,sans-serif;
-  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6rem;
-  --ease:cubic-bezier(.16,1,.3,1);
+  --bg:#fbfbfd; --surface:#ffffff;
+  --text:#1d1d1f; --text-2:#515156; --line:rgba(0,0,0,.1);
+  --accent:#0066cc; --accent-hover:#0077ed; --on-accent:#fff;
+  --bar:rgba(251,251,253,.72);
+  --radius:18px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000;--surface:#161617;--text:#f5f5f7;--text-2:#a1a1a6;--line:rgba(255,255,255,.14);
+        --accent:#2997ff;--accent-hover:#47a6ff;--on-accent:#000;--bar:rgba(0,0,0,.68)}
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-color:var(--ink-soft) var(--steel)}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{
-  margin:0;color:var(--ink);font:400 1.0625rem/1.6 var(--body);
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px),
-    repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 2px,transparent 2px 7px),
-    linear-gradient(180deg,var(--steel-hi),var(--steel) 40%,var(--steel-lo));
-  min-height:100dvh;
-}
-::selection{background:var(--amber);color:var(--flap)}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:-999px;top:0;background:var(--flap);color:var(--paint);padding:var(--s1) var(--s2);z-index:10}
-.skip:focus{left:var(--s2)}
-.wrap{width:min(72rem,100% - 2*var(--s2));margin-inline:auto}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:400 1.0625rem/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.18em}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--surface);padding:.5rem 1rem;border-radius:8px;z-index:20}
+.skip:focus{left:1rem}
+.wrap{width:min(62rem,100% - 3rem);margin-inline:auto}
 
-/* ---------- concourse header ---------- */
-.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding-block:var(--s3);
-  font:600 .95rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
-.top nav ul{display:flex;gap:var(--s3);list-style:none;margin:0;padding:0}
-.top nav a{text-decoration:none;padding-block:.75rem}
-.top nav a:hover{text-decoration:underline}
-.clock{font-variant-numeric:tabular-nums;color:var(--ink)}
+/* translucent nav: content scrolls under it */
+.bar{position:sticky;top:0;z-index:10;background:var(--bar);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:3.25rem}
+.brand{font-weight:600;color:var(--text);letter-spacing:-.01em}
+.bar nav{display:flex;align-items:center;gap:1.75rem;font-size:.875rem}
+.bar nav a:not(.btn){color:var(--text-2)}
+.bar nav a:not(.btn):hover{color:var(--text);text-decoration:none}
+@media (prefers-reduced-transparency:reduce){.bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 
-/* ---------- the board ---------- */
-.board{
-  background:var(--flap);color:var(--paint);border-radius:6px;position:relative;
-  padding:clamp(var(--s2),3vw,var(--s4));
-  box-shadow:0 0 0 1px #5e656c,0 0 0 10px var(--steel-lo),0 0 0 11px #4e555b,0 18px 40px -12px rgba(0,0,0,.55);
-  margin:var(--s3) 11px var(--s5);
-}
-.board::before,.board::after{content:"";position:absolute;top:-6px;width:6px;height:6px;border-radius:50%;background:var(--rivet);box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
-.board::before{left:-6px}.board::after{right:-6px}
-.board-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s2);
-  font:700 clamp(1.1rem,2.2vw,1.4rem)/1 var(--display);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--paint-dim);padding-bottom:var(--s2);border-bottom:1px solid #2a2e32;margin:0 0 var(--s2)}
-.board-label .en{color:var(--paint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;padding:0 1.25rem;
+  border-radius:980px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:1rem;
+  transition:background-color .2s var(--ease),transform .1s ease-out}
+.btn:hover{background:var(--accent-hover);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:32px;padding:0 .9rem;font-size:.8125rem}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
-/* flap cells */
-.flaps{display:flex;flex-wrap:wrap;gap:.08em;font-family:var(--display);font-weight:800;line-height:1;text-transform:uppercase}
-.flaps .w{display:flex;gap:.06em;margin-right:.28em}
-.cell{
-  position:relative;display:inline-grid;place-items:center;width:.82em;height:1.18em;
-  background:linear-gradient(180deg,var(--flap-2) 0 49.5%,#050607 49.5% 50.5%,#17191c 50.5% 100%);
-  border-radius:.06em;color:var(--paint);box-shadow:0 .03em 0 rgba(255,255,255,.06) inset,0 .06em .08em rgba(0,0,0,.6);
-}
-.cell.flip{animation:flip .09s linear}
-@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15);filter:brightness(.6)}100%{transform:scaleY(1)}}
+/* hero */
+.hero{padding:clamp(4.5rem,12vw,8.5rem) 0 clamp(3.5rem,8vw,6rem)}
+.hero .role{margin:0 0 .75rem;font-size:clamp(1.05rem,2vw,1.3rem);font-weight:600;color:var(--accent);letter-spacing:-.01em}
+.hero h1{margin:0;font-size:clamp(3rem,9vw,5.5rem);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.hero .lede{margin:1.5rem 0 2.25rem;max-width:36ch;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.35;letter-spacing:-.015em;color:var(--text-2);font-weight:500}
+.hero .lede b{color:var(--text);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;margin:3rem 0 0;padding:1.5rem 0 0;border-top:1px solid var(--line);list-style:none;color:var(--text-2);font-size:.9375rem}
+.facts b{display:block;color:var(--text);font-weight:600}
 
-.hero{display:grid;gap:var(--s4)}
-.hero h1{margin:0;font-size:clamp(3rem,11vw,7.5rem)}
-.hero-sub{display:grid;grid-template-columns:1fr auto;gap:var(--s3);align-items:end}
-.hero p.lede{margin:0;max-width:56ch;color:var(--paint);font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.55}
-.hero p.lede strong{color:var(--amber);font-weight:700}
-.meta{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:var(--s2) 0 0;padding:0;list-style:none;
-  font:600 1rem/1.3 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--paint-dim)}
-.meta li::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--amber);margin-right:.5em}
+/* sections */
+section.block{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line)}
+.block h2{margin:0 0 .5rem;font-size:clamp(2rem,4.5vw,3rem);line-height:1.08;letter-spacing:-.028em;font-weight:700}
+.block .intro{margin:0 0 2.5rem;color:var(--text-2);font-size:1.1875rem;max-width:52ch}
+.block h2 + :not(.intro){margin-top:2rem}
 
-.cta{
-  display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:.8em 1.3em;
-  background:var(--amber);color:var(--flap);text-decoration:none;border-radius:4px;
-  font:800 1.25rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
-  box-shadow:0 0 0 1px var(--amber-deep) inset,0 6px 14px -6px rgba(0,0,0,.6);
-  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
-}
-.cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--amber-deep) inset,0 10px 20px -6px rgba(0,0,0,.7)}
-.cta:active{transform:translateY(0)}
-.cta svg{width:1.1em;height:1.1em}
+/* experience */
+.jobs{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:var(--radius);
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){.jobs{box-shadow:inset 0 0 0 1px var(--line)}}
+.job + .job{border-top:1px solid var(--line)}
+.job button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;width:100%;
+  padding:1.5rem 1.75rem;cursor:pointer;border-radius:var(--radius)}
+.job button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:-3px}
+.job button:hover .title{color:var(--accent)}
+.title{font-size:1.25rem;font-weight:600;letter-spacing:-.015em;transition:color .2s var(--ease)}
+.org{grid-column:1;color:var(--text-2)}
+.when{grid-column:2;grid-row:1;align-self:center;font-size:.9375rem;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:center;gap:.75rem}
+.when .now{font-size:.75rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:.2em .6em;border-radius:980px}
+.chev{width:12px;height:12px;flex:none;color:var(--text-2);transition:transform .35s var(--ease)}
+.job button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.panel.open{grid-template-rows:1fr}
+.panel > div{overflow:hidden;visibility:hidden;transition:visibility 0s .4s}
+.panel.open > div{visibility:visible;transition:none}
+.panel ul{margin:0;padding:0 1.75rem 1.75rem 3rem;display:grid;gap:.6rem;max-width:72ch;color:var(--text-2)}
+.panel li::marker{color:var(--accent)}
+.panel .loc{margin:0 1.75rem .9rem;font-size:.875rem;color:var(--text-2)}
+@media (prefers-reduced-motion:reduce){.panel,.panel > div,.chev,.title{transition:none}}
 
-/* ---------- departures table ---------- */
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-caption{text-align:left}
-thead th{font:700 .95rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--amber);text-align:left;padding:0 var(--s1) var(--s2)}
-tbody.row{border-top:1px solid #2a2e32}
-tbody.row:first-of-type{border-top:0}
-td{padding:var(--s2) var(--s1);vertical-align:top}
-.t-time,.t-status,.t-dest,.t-op{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em}
-.t-time{font-weight:700;font-size:1.15rem;white-space:nowrap;color:var(--paint)}
-.t-dest button{
-  all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:.5em;min-height:44px;
-  font:800 clamp(1.25rem,2.4vw,1.75rem)/1.1 var(--display);letter-spacing:.04em;color:var(--paint)}
-.t-dest button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
-.t-dest button:hover .lbl{text-decoration:underline;text-underline-offset:.15em}
-.chev{width:.7em;height:.7em;flex:none;transition:transform .3s var(--ease);color:var(--amber)}
-button[aria-expanded="true"] .chev{transform:rotate(90deg)}
-.t-op{font-weight:600;font-size:1.05rem;color:var(--paint-dim)}
-.t-status{font-weight:800;font-size:1.05rem;white-space:nowrap;text-align:right}
-.st{display:inline-block;padding:.3em .55em;border-radius:3px;background:#0a0b0c;color:var(--paint-dim)}
-.st.now{background:var(--amber);color:var(--flap)}
-.detail td{padding:0 var(--s1) var(--s3)}
-.detail[hidden]{display:none}
-.detail ul{margin:0;padding:0 0 0 1.1em;max-width:70ch;color:#dcd9cf;display:grid;gap:.6em}
-.detail li::marker{color:var(--amber)}
-.detail .where{margin:0 0 var(--s1);font:600 .95rem/1.3 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--paint-dim)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2.5rem 3rem}
+.skills h3{margin:0 0 .5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+.skills p{margin:0;color:var(--text-2)}
 
-/* ---------- steel-ground sections ---------- */
-.plate{margin-block:var(--s6) var(--s5)}
-.plate h2{margin:0 0 var(--s3);font:800 clamp(2.2rem,5vw,3.5rem)/1 var(--display);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
-.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:0;border-top:2px solid var(--ink)}
-.platforms section{padding:var(--s3) var(--s3) var(--s3) 0;border-bottom:1px solid rgba(20,23,26,.35)}
-.platforms h3{display:flex;align-items:center;gap:.6em;margin:0 0 var(--s1);font:800 1.4rem/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase}
-.plat-no{display:inline-grid;place-items:center;width:1.7em;height:1.7em;background:var(--ink);color:var(--paint);border-radius:50%;font-size:.8em}
-.platforms p{margin:0;color:var(--ink-soft);max-width:44ch}
+/* projects */
+.projects{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}
+.proj{background:var(--surface);border-radius:var(--radius);padding:2rem;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){.proj{box-shadow:inset 0 0 0 1px var(--line)}}
+.proj.lead{grid-row:span 2;display:flex;flex-direction:column}
+.proj .stack{margin:0 0 .75rem;font-size:.8125rem;font-weight:600;color:var(--accent);letter-spacing:.01em}
+.proj h3{margin:0 0 .6rem;font-size:1.5rem;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.proj.lead h3{font-size:clamp(1.6rem,3vw,2.1rem)}
+.proj p{margin:0;color:var(--text-2)}
+.stats{display:flex;gap:2.5rem;margin-top:auto;padding-top:2rem}
+.stats b{display:block;font-size:2.5rem;line-height:1;letter-spacing:-.03em;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.stats span{font-size:.875rem;color:var(--text-2)}
 
-.arrivals .t-dest{font:800 clamp(1.25rem,2.4vw,1.75rem)/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase}
-.arrivals .desc{display:block;margin-top:.4em;font:400 1rem/1.55 var(--body);text-transform:none;letter-spacing:0;color:#dcd9cf;max-width:62ch}
+/* education */
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem;padding:1.25rem 0;border-top:1px solid var(--line)}
+.timeline li:first-child{border-top:0;padding-top:0}
+.timeline .yr{color:var(--text-2);font-variant-numeric:tabular-nums}
+.timeline h3{margin:0;font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+.timeline p{margin:.2rem 0 0;color:var(--text-2)}
 
-.ticket{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-top:2px solid var(--ink);border-bottom:1px solid rgba(20,23,26,.35)}
-.ticket + .ticket{border-top:0}
-.ticket .yr{font:800 1.4rem/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;min-width:9.5rem}
-.ticket h3{margin:0;font:800 1.4rem/1.15 var(--display);letter-spacing:.04em;text-transform:uppercase}
-.ticket p{margin:.25em 0 0;color:var(--ink-soft)}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--text-2);font-size:.875rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 
-.final{text-align:left}
-.final h2{font-size:clamp(2.6rem,8vw,5.5rem);margin:0 0 var(--s2)}
-.final p{margin:0 0 var(--s4);max-width:52ch;font-size:1.15rem}
-.final .mail{display:block;margin-top:var(--s2);font:600 1.1rem/1.3 var(--display);letter-spacing:.02em;color:var(--paint-dim);overflow-wrap:anywhere}
-footer{padding-block:var(--s3) var(--s4);font:600 .9rem/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-
-/* ---------- responsive: board narrows column priority ---------- */
 @media (max-width:720px){
-  .top nav{display:none}
-  .hero-sub{grid-template-columns:1fr}
-  thead{display:none}
-  tbody.row tr:first-child{display:grid;grid-template-columns:1fr auto;grid-template-areas:"time status" "dest dest" "op op"}
-  tbody.row tr:first-child td{padding:.35rem var(--s1)}
-  .t-time{grid-area:time}.t-status{grid-area:status}.t-dest{grid-area:dest}.t-op{grid-area:op;padding-bottom:var(--s2)!important}
-  .arrivals tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"time status" "dest dest"}
-  .ticket{grid-template-columns:1fr;gap:var(--s1)}
-}
-@media (prefers-reduced-motion:reduce){
-  .cell.flip{animation:none}
-  .cta,.chev{transition:none}
+  .bar nav a:not(.btn){display:none}
+  .job button{grid-template-columns:1fr;padding:1.25rem}
+  .when{grid-column:1;grid-row:auto;justify-content:space-between}
+  .panel ul{padding:0 1.25rem 1.5rem 2.5rem}
+  .panel .loc{margin-inline:1.25rem}
+  .projects{grid-template-columns:1fr}
+  .proj.lead{grid-row:auto}
+  .timeline li{grid-template-columns:1fr;gap:.25rem}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="wrap">
-  <header class="top">
-    <span>Victoria, BC · <span class="clock" id="clock">Pacific Time</span></span>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Minh Ha</a>
     <nav aria-label="Sections">
-      <ul>
-        <li><a href="#departures">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a class="btn sm" href="mailto:minhha061104@gmail.com">Email me</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main id="main">
-    <!-- hero board -->
-    <section class="board hero" aria-labelledby="name">
-      <h1 id="name" class="flaps" data-flap aria-label="Minh Ha">Minh Ha</h1>
-      <div class="hero-sub">
-        <div>
-          <p class="lede">Healthcare IT analyst and developer. I've worked inside a hospital's <strong>EHR Go-Live</strong>, and I've built and shipped <strong>dashboards, LMS platforms and AWS services</strong> that people use every day.</p>
-          <ul class="meta">
-            <li>Island Health alum</li>
-            <li>BSc CS + Health Info Science, UVic</li>
-            <li>Open to roles</li>
+<main id="main">
+  <section class="hero wrap" id="top" aria-labelledby="name">
+    <p class="role">Healthcare IT · Systems · Development</p>
+    <h1 id="name">Minh Ha</h1>
+    <p class="lede">I connect clinical teams and technology. I've supported a <b>hospital-wide EHR Go-Live</b>, and I build the <b>dashboards, platforms and cloud services</b> people rely on.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:minhha061104@gmail.com?subject=Hello%20Minh">Get in touch</a>
+      <a class="btn ghost" href="#experience">View experience</a>
+    </div>
+    <ul class="facts">
+      <li><b>Victoria, BC</b>Based in</li>
+      <li><b>2+ years</b>Healthcare IT &amp; systems</li>
+      <li><b>BSc, UVic</b>Computer Science &amp; Health Info Science</li>
+    </ul>
+  </section>
+
+  <section class="block wrap" id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <p class="intro">From Island Health's EHR rollout to production software. Select a role to see details.</p>
+    <ul class="jobs">
+      <li class="job">
+        <button aria-expanded="false" aria-controls="j1">
+          <span class="title">System Developer</span>
+          <span class="org">The Code Brokers · Funeral Learning Hub</span>
+          <span class="when"><span class="now">Current</span>Sep 2024 – Present<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel" id="j1"><div>
+          <p class="loc">Victoria, BC · Remote</p>
+          <ul>
+            <li>Built a multi-country Moodle LMS for New Zealand, the UK, Australia and the USA, with region-specific roles, course access and integrations, so learners only see content meant for them.</li>
+            <li>Built an Oracle APEX dashboard with SQL-driven search for course progress and CPD credit, giving staff a self-serve view of learners and fewer repeat support requests.</li>
+            <li>Wrote Moodle SQL reports, including CTE-based time-on-course tracking with a completion cutoff.</li>
+            <li>Integrated an OpenAI assistant into Moodle and built a Jira Cloud integration on a Vercel serverless function.</li>
+            <li>Diagnosed recurring issues across the LMS and database layers, documented root causes and fixes, and supported users directly.</li>
           </ul>
+        </div></div>
+      </li>
+      <li class="job">
+        <button aria-expanded="false" aria-controls="j2">
+          <span class="title">Software Developer</span>
+          <span class="org">Farmcrest Foods · Robotics &amp; AI Dataset team</span>
+          <span class="when">Sep 2025 – Jan 2026<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel" id="j2"><div>
+          <p class="loc">Salmon Arm, BC</p>
+          <ul>
+            <li>Built and deployed a barn monitoring dashboard (React, AWS Lambda, API Gateway, DynamoDB, S3) that turned live drinker, feeder and bird data into trend charts and alerts, replacing manual checks.</li>
+            <li>Published versioned Lambda releases as rollback points before every backend change.</li>
+            <li>Set up Raspberry Pi and STM32 barn controllers with Node-RED and an AWS IoT Core MQTT pipeline, and configured four headless Jetson Orin Nano devices.</li>
+            <li>Researched and prototyped a robotic workflow for barn tasks, flagging integration constraints early.</li>
+          </ul>
+        </div></div>
+      </li>
+      <li class="job">
+        <button aria-expanded="false" aria-controls="j3">
+          <span class="title">Co-op Analyst, Provider Experience</span>
+          <span class="org">Vancouver Island Health Authority</span>
+          <span class="when">Jan – Apr 2025<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel" id="j3"><div>
+          <p class="loc">Victoria, BC · Provider Education and Experience</p>
+          <ul>
+            <li>Built Excel and Power BI reports and dashboards from session engagement data so leadership could see how physicians engaged with education sessions.</li>
+            <li>Wrote VBA scripts that automated the weekly engagement data update, cutting processing time and freeing time for analysis.</li>
+            <li>Helped Medical Office Assistants and Providers with EMR Connect access, troubleshooting one-on-one in plain language.</li>
+          </ul>
+        </div></div>
+      </li>
+      <li class="job">
+        <button aria-expanded="false" aria-controls="j4">
+          <span class="title">Co-op Analyst, Office of the CMIO</span>
+          <span class="org">Vancouver Island Health Authority</span>
+          <span class="when">Sep – Dec 2024<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel" id="j4"><div>
+          <p class="loc">Victoria, BC · Office of the Chief Medical Information Officer</p>
+          <ul>
+            <li>Supported Clinical Documentation and Computerized Physician Order Entry activations at Royal Jubilee Hospital and Victoria General Hospital.</li>
+            <li>Tracked scheduling and budget calculations for the CMIO's office, and restructured digital file systems for fast team-wide access.</li>
+          </ul>
+        </div></div>
+      </li>
+      <li class="job">
+        <button aria-expanded="false" aria-controls="j5">
+          <span class="title">Junior Project Analyst, Go-Live Support</span>
+          <span class="org">Vancouver Island Health Authority · IHealth Project Office</span>
+          <span class="when">May – Sep 2024<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="panel" id="j5"><div>
+          <p class="loc">Victoria, BC · EHR Go-Live</p>
+          <ul>
+            <li>Worked with IM/IT, ProEX and Clinical Informatics through a major EHR Go-Live, tracking and managing incident tickets in Jira and ServiceNow so issues were resolved fast and stayed visible to the project team.</li>
+            <li>Took live calls over Webex, routed issues to the right team and kept clinical staff informed through a stressful transition.</li>
+            <li>Helped recover devices during the global CrowdStrike outage, getting clinical staff back online.</li>
+            <li>Kept SharePoint and Confluence documentation current, and managed CPOE devices (Workstations on Wheels, scanners) with the Technology Alignment Team.</li>
+          </ul>
+        </div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block wrap" id="skills" aria-labelledby="sk-h">
+    <h2 id="sk-h">Skills</h2>
+    <p class="intro">Comfortable working between clinical, IM/IT and technical teams.</p>
+    <div class="skills">
+      <div><h3>Project &amp; Business Analysis</h3><p>Requirements gathering, workflow and systems analysis, Jira and ServiceNow ticketing, budget tracking, documentation, cross-team status updates.</p></div>
+      <div><h3>Systems Implementation &amp; Support</h3><p>Go-Live and rollout support, versioned deploys with rollback points, end-user training, structured troubleshooting, Cerner PowerChart, FirstNet and Advance.</p></div>
+      <div><h3>Data &amp; Reporting</h3><p>Power BI and Excel dashboards, Oracle APEX, SQL (CTEs, ad-hoc reporting), DynamoDB, Visio process mapping, VBA automation.</p></div>
+      <div><h3>Systems &amp; Platforms</h3><p>Moodle LMS administration, AWS (Lambda, API Gateway, S3, IoT Core), SharePoint, Confluence, Git and GitHub, Linux.</p></div>
+      <div><h3>Programming</h3><p>React, JavaScript, Node.js, Python, SQL, Java, C, R. Microsoft Office: Word, Excel, PowerPoint, Outlook.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="projects" aria-labelledby="pr-h">
+    <h2 id="pr-h">Projects</h2>
+    <p class="intro">Selected work across cloud, data and health.</p>
+    <div class="projects">
+      <article class="proj lead">
+        <p class="stack">React · AWS Lambda · API Gateway · DynamoDB · S3</p>
+        <h3>Farmcrest Barn Monitoring Dashboard</h3>
+        <p>A dashboard hosted on Amazon S3, backed by a Node.js Lambda proxy behind API Gateway that pulls reading history from DynamoDB. Trend charts, a flock uniformity figure and stale-data warnings replaced manual barn checks.</p>
+        <div class="stats">
+          <div><b>16</b><span>barns monitored</span></div>
+          <div><b>7-day</b><span>reading history</span></div>
         </div>
-        <a class="cta" href="mailto:minhha061104@gmail.com?subject=Hello%20Minh">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
-          Email Minh
-        </a>
-      </div>
-    </section>
+      </article>
+      <article class="proj">
+        <p class="stack">Oracle APEX · SQL</p>
+        <h3>Digital Health Database</h3>
+        <p>Patient registration and record storage system.</p>
+      </article>
+      <article class="proj">
+        <p class="stack">Unreal Engine 5 · Blender · C</p>
+        <h3>VR Staff Training Environment</h3>
+        <p>A simulation for training medical staff.</p>
+      </article>
+    </div>
+  </section>
 
-    <!-- departures: experience -->
-    <section class="board" id="departures" aria-labelledby="dep-h">
-      <h2 class="board-label" id="dep-h"><span class="en">Departures</span><span>Experience · tap a row for details</span></h2>
-      <table>
-        <thead><tr><th scope="col">Time</th><th scope="col">Role</th><th scope="col">Organization</th><th scope="col" style="text-align:right">Status</th></tr></thead>
+  <section class="block wrap" id="education" aria-labelledby="ed-h">
+    <h2 id="ed-h">Education &amp; Volunteering</h2>
+    <ul class="timeline">
+      <li><span class="yr">2022 – 2026</span><div><h3>BSc, Computer Science &amp; Health Information Science</h3><p>University of Victoria</p></div></li>
+      <li><span class="yr">2021 – 2022</span><div><h3>Volunteer, The Heights at Mt. View</h3><p>Planned and led activities and special events for residents alongside senior housing staff.</p></div></li>
+      <li><span class="yr">2019 – 2020</span><div><h3>Volunteer, Victoria General Hospital</h3><p>Worked with medical staff to meet patient needs, and organized recreational activities for patients.</p></div></li>
+    </ul>
+  </section>
+</main>
 
-        <tbody class="row">
-          <tr>
-            <td class="t-time">Sep 2024 – Now</td>
-            <td class="t-dest"><button aria-expanded="false" aria-controls="d1"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">System Developer</span></button></td>
-            <td class="t-op">The Code Brokers · Funeral Learning Hub</td>
-            <td class="t-status"><span class="st now" data-flap>Boarding</span></td>
-          </tr>
-          <tr class="detail" id="d1" hidden><td colspan="4">
-            <p class="where">Victoria, BC · Remote</p>
-            <ul>
-              <li>Built a multi-country Moodle LMS for New Zealand, the UK, Australia and the USA, with region-specific roles, course access and integrations, so learners only see content meant for them.</li>
-              <li>Built an Oracle APEX dashboard with SQL-driven search for course progress and CPD credit, giving staff a self-serve view of learners and fewer repeat support requests.</li>
-              <li>Wrote Moodle SQL reports, including CTE-based time-on-course tracking with a completion cutoff.</li>
-              <li>Integrated an OpenAI assistant into Moodle and built a Jira Cloud integration on a Vercel serverless function.</li>
-              <li>Diagnosed recurring issues across the LMS and database layers, documented root causes and fixes, and supported users directly.</li>
-            </ul>
-          </td></tr>
-        </tbody>
-
-        <tbody class="row">
-          <tr>
-            <td class="t-time">Sep 2025 – Jan 2026</td>
-            <td class="t-dest"><button aria-expanded="false" aria-controls="d2"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">Software Developer</span></button></td>
-            <td class="t-op">Farmcrest Foods · Robotics &amp; AI</td>
-            <td class="t-status"><span class="st" data-flap>Departed</span></td>
-          </tr>
-          <tr class="detail" id="d2" hidden><td colspan="4">
-            <p class="where">Salmon Arm, BC</p>
-            <ul>
-              <li>Built and deployed a barn monitoring dashboard (React, AWS Lambda, API Gateway, DynamoDB, S3) that turned live drinker, feeder and bird data into trend charts and alerts, replacing manual checks.</li>
-              <li>Published versioned Lambda releases as rollback points before every backend change.</li>
-              <li>Set up Raspberry Pi and STM32 barn controllers with Node-RED and an AWS IoT Core MQTT pipeline, and configured four headless Jetson Orin Nano devices.</li>
-              <li>Researched and prototyped a robotic workflow for barn tasks, flagging integration constraints early.</li>
-            </ul>
-          </td></tr>
-        </tbody>
-
-        <tbody class="row">
-          <tr>
-            <td class="t-time">Jan – Apr 2025</td>
-            <td class="t-dest"><button aria-expanded="false" aria-controls="d3"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">Co-op Analyst, ProEX</span></button></td>
-            <td class="t-op">Island Health · Provider Experience</td>
-            <td class="t-status"><span class="st" data-flap>Departed</span></td>
-          </tr>
-          <tr class="detail" id="d3" hidden><td colspan="4">
-            <p class="where">Victoria, BC · Provider Education and Experience</p>
-            <ul>
-              <li>Built Excel and Power BI reports and dashboards from session engagement data so leadership could see how physicians engaged with education sessions.</li>
-              <li>Wrote VBA scripts that automated the weekly engagement data update, cutting processing time and freeing time for analysis.</li>
-              <li>Helped Medical Office Assistants and Providers with EMR Connect access, troubleshooting one-on-one in plain language.</li>
-            </ul>
-          </td></tr>
-        </tbody>
-
-        <tbody class="row">
-          <tr>
-            <td class="t-time">Sep – Dec 2024</td>
-            <td class="t-dest"><button aria-expanded="false" aria-controls="d4"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">Co-op Analyst, Office of the CMIO</span></button></td>
-            <td class="t-op">Island Health</td>
-            <td class="t-status"><span class="st" data-flap>Departed</span></td>
-          </tr>
-          <tr class="detail" id="d4" hidden><td colspan="4">
-            <p class="where">Victoria, BC · Office of the Chief Medical Information Officer</p>
-            <ul>
-              <li>Supported Clinical Documentation and Computerized Physician Order Entry activations at Royal Jubilee Hospital and Victoria General Hospital.</li>
-              <li>Tracked scheduling and budget calculations for the CMIO's office, and restructured digital file systems for fast team-wide access.</li>
-            </ul>
-          </td></tr>
-        </tbody>
-
-        <tbody class="row">
-          <tr>
-            <td class="t-time">May – Sep 2024</td>
-            <td class="t-dest"><button aria-expanded="false" aria-controls="d5"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">Junior Project Analyst, Go-Live</span></button></td>
-            <td class="t-op">Island Health · IHealth Project Office</td>
-            <td class="t-status"><span class="st" data-flap>Departed</span></td>
-          </tr>
-          <tr class="detail" id="d5" hidden><td colspan="4">
-            <p class="where">Victoria, BC · EHR Go-Live support</p>
-            <ul>
-              <li>Worked with IM/IT, ProEX and Clinical Informatics through a major EHR Go-Live, tracking and managing incident tickets in Jira and ServiceNow so issues were resolved fast and stayed visible to the project team.</li>
-              <li>Took live calls over Webex, routed issues to the right team and kept clinical staff informed through a stressful transition.</li>
-              <li>Helped recover devices during the global CrowdStrike outage, getting clinical staff back online.</li>
-              <li>Kept SharePoint and Confluence documentation current, and managed CPOE devices (Workstations on Wheels, scanners) with the Technology Alignment Team.</li>
-            </ul>
-          </td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- platforms: skills -->
-    <section class="plate" id="skills" aria-labelledby="sk-h">
-      <h2 id="sk-h">Platforms</h2>
-      <div class="platforms">
-        <section><h3><span class="plat-no" aria-hidden="true">1</span>Project &amp; Analysis</h3><p>Requirements gathering, workflow and systems analysis, Jira and ServiceNow ticketing, budget tracking, documentation, status updates across teams.</p></section>
-        <section><h3><span class="plat-no" aria-hidden="true">2</span>Implementation</h3><p>Go-Live and rollout support, versioned deploys with rollback points, end-user training, structured troubleshooting, Cerner PowerChart, FirstNet and Advance.</p></section>
-        <section><h3><span class="plat-no" aria-hidden="true">3</span>Data &amp; Reporting</h3><p>Power BI and Excel dashboards, Oracle APEX, SQL (CTEs, ad-hoc reports), DynamoDB, Visio process maps, VBA automation.</p></section>
-        <section><h3><span class="plat-no" aria-hidden="true">4</span>Systems</h3><p>Moodle LMS administration, AWS (Lambda, API Gateway, S3, IoT Core), SharePoint, Confluence, Git and GitHub, Linux.</p></section>
-        <section><h3><span class="plat-no" aria-hidden="true">5</span>Code</h3><p>React, JavaScript, Node.js, Python, SQL, Java, C, R, plus the full Microsoft Office suite.</p></section>
-      </div>
-    </section>
-
-    <!-- arrivals: projects -->
-    <section class="board arrivals" id="projects" aria-labelledby="pr-h">
-      <h2 class="board-label" id="pr-h"><span class="en">Arrivals</span><span>Projects</span></h2>
-      <table>
-        <thead><tr><th scope="col">Built with</th><th scope="col">Project</th><th scope="col" style="text-align:right">Status</th></tr></thead>
-        <tbody class="row"><tr>
-          <td class="t-time">React · AWS</td>
-          <td class="t-dest">Barn Monitoring Dashboard<span class="desc">Dashboard on Amazon S3 for 16 poultry barns. A Node.js Lambda proxy behind API Gateway pulls 7-day reading history from DynamoDB into trend charts, a flock uniformity figure and stale-data warnings.</span></td>
-          <td class="t-status"><span class="st">In service</span></td>
-        </tr></tbody>
-        <tbody class="row"><tr>
-          <td class="t-time">Oracle APEX · SQL</td>
-          <td class="t-dest">Digital Health Database<span class="desc">Patient registration and record storage system.</span></td>
-          <td class="t-status"><span class="st">Arrived</span></td>
-        </tr></tbody>
-        <tbody class="row"><tr>
-          <td class="t-time">UE5 · Blender · C</td>
-          <td class="t-dest">VR Staff Training<span class="desc">A simulated environment for training medical staff.</span></td>
-          <td class="t-status"><span class="st">Arrived</span></td>
-        </tr></tbody>
-      </table>
-    </section>
-
-    <!-- tickets: education & volunteer -->
-    <section class="plate" aria-labelledby="ed-h">
-      <h2 id="ed-h">Education &amp; Volunteering</h2>
-      <div class="ticket"><span class="yr">2022 – 2026</span><div><h3>BSc, Computer Science &amp; Health Information Science</h3><p>University of Victoria</p></div></div>
-      <div class="ticket"><span class="yr">2021 – 2022</span><div><h3>The Heights at Mt. View</h3><p>Planned and led activities and events for residents with the senior housing staff.</p></div></div>
-      <div class="ticket"><span class="yr">2019 – 2020</span><div><h3>Victoria General Hospital</h3><p>Worked with medical staff to meet patient needs, and organized recreational activities for patients.</p></div></div>
-    </section>
-
-    <!-- final call -->
-    <section class="board final" id="contact" aria-labelledby="ct-h">
-      <h2 id="ct-h" class="flaps" data-flap aria-label="Final call">Final call</h2>
-      <p>Hiring for healthcare IT, systems implementation, analysis or development? I'd like to hear about it.</p>
-      <a class="cta" href="mailto:minhha061104@gmail.com?subject=Hello%20Minh">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
-        Email Minh
-      </a>
-      <span class="mail">minhha061104@gmail.com</span>
-    </section>
-  </main>
-
-  <footer>© 2026 Minh Ha · Victoria, BC</footer>
-</div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Minh Ha · Victoria, BC</span>
+    <a href="mailto:minhha061104@gmail.com">minhha061104@gmail.com</a>
+  </div>
+</footer>
 
 <script>
-// Live Victoria clock
-(() => {
-  const el = document.getElementById('clock');
-  const f = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Vancouver', hour:'2-digit', minute:'2-digit', hour12:false});
-  const tick = () => { el.textContent = f.format(new Date()); };
-  tick(); setInterval(tick, 15000);
-})();
-
-// Row disclosure
-document.querySelectorAll('.t-dest button').forEach(b => b.addEventListener('click', () => {
-  const open = b.getAttribute('aria-expanded') === 'true';
-  b.setAttribute('aria-expanded', String(!open));
-  document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+document.querySelectorAll('.job button').forEach(b => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(open));
+  document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', open);
 }));
-
-// Split-flap: text is real and readable without JS; JS splits it into cells and cascades.
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  document.querySelectorAll('[data-flap]').forEach((el, n) => {
-    const text = el.textContent.trim().toUpperCase();
-    if (!el.classList.contains('flaps')) {           // status pills: flip whole word once
-      if (reduce) return;
-      const final = el.textContent;
-      let i = 0; const t = setInterval(() => {
-        el.textContent = i++ < 6 ? CH[(Math.random()*26)|0].repeat(final.length) : final;
-        if (i > 6) clearInterval(t);
-      }, 70 + n * 4);
-      return;
-    }
-    el.textContent = '';
-    const cells = [];
-    text.split(' ').forEach(word => {
-      const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-      [...word].forEach(c => { const s = document.createElement('span'); s.className = 'cell'; s.textContent = c; w.append(s); cells.push([s, c]); });
-      el.append(w);
-    });
-    if (reduce) return;
-    cells.forEach(([s, c], i) => {
-      let k = 0, steps = 5 + i * 2 + ((Math.random() * 3) | 0);
-      s.textContent = CH[(Math.random()*26)|0];
-      const t = setInterval(() => {
-        s.classList.remove('flip'); void s.offsetWidth; s.classList.add('flip');
-        s.textContent = ++k >= steps ? c : CH[(Math.random()*26)|0];
-        if (k >= steps) clearInterval(t);
-      }, 85);
-    });
-  });
-})();
 </script>
 </body>
 </html>
