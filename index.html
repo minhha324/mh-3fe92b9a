@@ -45,11 +45,32 @@ a{color:inherit}
 .side h1{margin:0;font-weight:500;font-size:clamp(2.6rem,4.4vw,3.5rem);line-height:1.02;letter-spacing:-.038em}
 .side .role{margin:.9rem 0 0;font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
 .side .line{margin:1rem 0 0;max-width:22rem;color:var(--muted)}
-.toc{margin:3.5rem 0 0;padding:0;list-style:none;display:grid;gap:.15rem}
-.toc a{display:inline-flex;align-items:center;gap:.9rem;min-height:44px;text-decoration:none;color:var(--muted);font-size:.9375rem;font-weight:500}
-.toc a::before{content:"";width:1.5rem;height:1px;background:currentColor;transition:width .3s var(--ease)}
-.toc a:hover,.toc a[aria-current="true"]{color:var(--ink)}
-.toc a:hover::before,.toc a[aria-current="true"]::before{width:3.5rem}
+/* tabs: a rail with an ink bar that travels to the selected tab */
+.tabs{position:relative;margin:3.5rem 0 0;display:grid;gap:.15rem;justify-items:start;padding-left:1.25rem;border-left:1px solid var(--rule)}
+.tab{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;gap:.75rem;min-height:44px;cursor:pointer;
+  color:var(--muted);font-size:1rem;font-weight:500;letter-spacing:-.005em;
+  transition:color .25s var(--ease),transform .45s var(--ease)}
+.tab .n{font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--muted);opacity:.7;transition:opacity .25s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);transform:translateX(.35rem)}
+.tab[aria-selected="true"] .n{opacity:1;color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ind{position:absolute;left:-1.5px;top:0;width:2px;height:var(--h,44px);background:var(--accent);border-radius:2px;
+  transform:translateY(var(--y,0));transition:transform .5s cubic-bezier(.34,1.32,.64,1),height .4s var(--ease)}
+
+/* panels */
+[role="tabpanel"][hidden]{display:none}
+[role="tabpanel"]:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){
+  .enter [data-s]{animation:panelIn .7s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+  .enter.up [data-s]{animation-name:panelInUp}
+  .leave{animation:panelOut .16s ease-in both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+  @keyframes panelInUp{from{opacity:0;transform:translateY(-16px);filter:blur(6px)}}
+  @keyframes panelOut{to{opacity:0;transform:translateY(-6px);filter:blur(3px)}}
+  .enter .tools li{animation:tagIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms + 180ms + var(--j,0) * 30ms)}
+  @keyframes tagIn{from{opacity:0;transform:scale(.85)}}
+}
 .contact{margin-top:auto;display:grid;gap:.35rem;font-size:.9375rem}
 .contact span{color:var(--muted)}
 .contact a{justify-self:start;font-size:1.0625rem;font-weight:500}
@@ -63,8 +84,8 @@ a{color:inherit}
 }
 
 /* right column */
-main{padding:6rem 0 3rem}
-main section{scroll-margin-top:4rem;padding-bottom:6rem}
+main{padding:6rem 0 3rem;min-height:100dvh;display:flex;flex-direction:column}
+main section{padding-bottom:4rem;flex:1}
 main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
 .about p{margin:0 0 1.1rem;color:#333}
 .about p:last-child{margin:0}
@@ -88,11 +109,19 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;co
 
 @media (max-width:960px){
   .page{grid-template-columns:1fr;gap:0;width:min(40rem,100% - 3rem)}
-  .side{position:static;height:auto;padding:4rem 0 3.5rem}
-  .toc{display:none}
-  .contact{margin-top:2rem}
-  main{padding-top:0}
-  main section{padding-bottom:4.5rem}
+  .side{position:static;height:auto;padding:4rem 0 0;display:contents}
+  .side > h1{padding-top:3.5rem}
+  .side nav{order:5;position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:2rem -1.5rem 0;padding:0 1.5rem;border-bottom:1px solid var(--rule)}
+  .tabs{margin:0;padding:0;border:0;display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;min-height:48px;font-size:.9375rem}
+  .tab .n{display:none}
+  .tab[aria-selected="true"]{transform:none}
+  .ind{top:auto;bottom:-1px;left:0;height:2px;width:var(--w,40px);transform:translateX(var(--x,0))}
+  .contact{order:4;margin-top:1.5rem}
+  main{order:6;padding-top:2.5rem;min-height:0}
+  main section{padding-bottom:3.5rem}
 }
 @media (max-width:560px){
   .item,.skills div{grid-template-columns:1fr}
@@ -109,13 +138,14 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;co
     <p class="role">Healthcare IT analyst and developer</p>
     <p class="line">I help hospitals and learning teams get their systems live, then build the reports and tools that keep them running.</p>
     <nav aria-label="Sections">
-      <ul class="toc">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-      </ul>
+      <div class="tabs" role="tablist" aria-label="Sections" aria-orientation="vertical">
+        <span class="ind" aria-hidden="true"></span>
+        <button class="tab" role="tab" id="t-about" aria-controls="about" aria-selected="true">About</button>
+        <button class="tab" role="tab" id="t-experience" aria-controls="experience" aria-selected="false" tabindex="-1">Experience</button>
+        <button class="tab" role="tab" id="t-projects" aria-controls="projects" aria-selected="false" tabindex="-1">Projects</button>
+        <button class="tab" role="tab" id="t-skills" aria-controls="skills" aria-selected="false" tabindex="-1">Skills</button>
+        <button class="tab" role="tab" id="t-education" aria-controls="education" aria-selected="false" tabindex="-1">Education</button>
+      </div>
     </nav>
     <div class="contact">
       <span>Victoria, BC</span>
@@ -124,13 +154,13 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;co
   </header>
 
   <main id="main">
-    <section id="about" aria-labelledby="about-h" class="about">
+    <section id="about" class="about" role="tabpanel" aria-labelledby="t-about" tabindex="0">
       <h2 id="about-h">About</h2>
       <p>I started at <strong>Island Health</strong> in 2024, tracking incident tickets through an EHR Go-Live while clinicians moved onto the new system. Over the next year I supported order-entry activations at Royal Jubilee and Victoria General Hospital, and built the Power BI reports leadership used to decide which physician education sessions to change.</p>
       <p>Since then I've been the developer behind a <strong>Moodle learning platform</strong> with learners in four countries, and I built an <strong>AWS dashboard</strong> that watches 16 poultry barns. I finish my BSc in Computer Science and Health Information Science at UVic in August 2026.</p>
     </section>
 
-    <section id="experience" aria-labelledby="exp-h">
+    <section id="experience" role="tabpanel" aria-labelledby="t-experience" tabindex="0" hidden>
       <h2 id="exp-h">Experience</h2>
       <ol class="list">
         <li class="item">
@@ -175,7 +205,7 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;co
       </ol>
     </section>
 
-    <section id="projects" aria-labelledby="pr-h">
+    <section id="projects" role="tabpanel" aria-labelledby="t-projects" tabindex="0" hidden>
       <h2 id="pr-h">Projects</h2>
       <ol class="list">
         <li class="item">
@@ -205,7 +235,7 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;co
       </ol>
     </section>
 
-    <section id="skills" aria-labelledby="sk-h">
+    <section id="skills" role="tabpanel" aria-labelledby="t-skills" tabindex="0" hidden>
       <h2 id="sk-h">Skills</h2>
       <dl class="skills">
         <div><dt>Analysis</dt><dd>Requirements gathering, workflow and systems analysis, ticket tracking, budget tracking, documentation</dd></div>
@@ -216,7 +246,7 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;co
       </dl>
     </section>
 
-    <section id="education" aria-labelledby="ed-h">
+    <section id="education" role="tabpanel" aria-labelledby="t-education" tabindex="0" hidden>
       <h2 id="ed-h">Education and volunteering</h2>
       <ol class="list">
         <li class="item">
@@ -239,13 +269,62 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;co
 </div>
 
 <script>
-// highlight the section in view
-const links = [...document.querySelectorAll('.toc a')];
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  links.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id)));
-}), {rootMargin: '-35% 0px -60% 0px'});
-document.querySelectorAll('main section').forEach(s => io.observe(s));
+const tabs = [...document.querySelectorAll('.tab')];
+const ind = document.querySelector('.ind');
+const panelOf = t => document.getElementById(t.getAttribute('aria-controls'));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+// number the pieces of every panel so they stagger in
+document.querySelectorAll('[role="tabpanel"]').forEach(p => {
+  [...p.querySelectorAll(':scope > h2, :scope > p, .list > li, .skills > div')].forEach((el, i) => {
+    el.dataset.s = ''; el.style.setProperty('--i', i);
+    el.querySelectorAll('.tools li').forEach((t, j) => { t.style.setProperty('--i', i); t.style.setProperty('--j', j); });
+  });
+});
+
+function moveInd(t) {
+  const horizontal = matchMedia('(max-width: 960px)').matches;
+  if (horizontal) { ind.style.setProperty('--x', t.offsetLeft + 'px'); ind.style.setProperty('--w', t.offsetWidth + 'px'); }
+  else { ind.style.setProperty('--y', t.offsetTop + 'px'); ind.style.setProperty('--h', t.offsetHeight + 'px'); }
+}
+
+let current = tabs[0], busy;
+function select(t, {focus = false, push = true} = {}) {
+  if (t === current) return;
+  const down = tabs.indexOf(t) > tabs.indexOf(current);
+  const from = panelOf(current), to = panelOf(t);
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+  current = t; moveInd(t);
+  if (focus) t.focus();
+  t.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth'});
+  if (push) history.replaceState(null, '', '#' + to.id);
+  clearTimeout(busy);
+  const show = () => {
+    document.querySelectorAll('[role="tabpanel"]').forEach(p => { p.hidden = p !== to; p.classList.remove('leave', 'enter', 'up'); });
+    void to.offsetWidth; to.classList.add('enter'); if (!down) to.classList.add('up');
+    const top = document.querySelector('main').getBoundingClientRect().top;
+    if (top < 0) scrollBy({top: top - 60, behavior: 'auto'});
+  };
+  if (reduce.matches || from.hidden) return show();
+  from.classList.add('leave');
+  busy = setTimeout(show, 150);
+}
+
+tabs.forEach(t => t.addEventListener('click', () => select(t)));
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const k = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+  let n = k ? (i + k + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+  if (n < 0) return; e.preventDefault(); select(tabs[n], {focus: true});
+});
+
+// open the tab named in the link (#experience), and keep the bar in place on resize
+const start = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+if (start) select(start, {push: false});
+document.fonts.ready.then(() => moveInd(current));
+addEventListener('resize', () => moveInd(current));
+moveInd(current);
+panelOf(current).classList.add('enter');
 </script>
 </body>
 </html>
