@@ -62,14 +62,14 @@ a{color:inherit}
 [role="tabpanel"][hidden]{display:none}
 [role="tabpanel"]:focus{outline:none}
 @media (prefers-reduced-motion:no-preference){
-  .enter [data-s]{animation:panelIn .7s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+  .enter [data-s]{animation:panelIn .9s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
   .enter.up [data-s]{animation-name:panelInUp}
-  .leave{animation:panelOut .16s ease-in both}
-  @keyframes panelIn{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
-  @keyframes panelInUp{from{opacity:0;transform:translateY(-16px);filter:blur(6px)}}
-  @keyframes panelOut{to{opacity:0;transform:translateY(-6px);filter:blur(3px)}}
-  .enter .tools li{animation:tagIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms + 180ms + var(--j,0) * 30ms)}
-  @keyframes tagIn{from{opacity:0;transform:scale(.85)}}
+  .leave{animation:panelOut .24s ease-in both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(48px) scale(.96);filter:blur(12px)}}
+  @keyframes panelInUp{from{opacity:0;transform:translateY(-48px) scale(.96);filter:blur(12px)}}
+  @keyframes panelOut{to{opacity:0;transform:translateY(-24px) scale(.98);filter:blur(8px)}}
+  .enter .tools li{animation:tagIn .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i,0) * 90ms + 250ms + var(--j,0) * 45ms)}
+  @keyframes tagIn{from{opacity:0;transform:scale(.6) translateY(8px)}}
 }
 .contact{margin-top:auto;display:grid;gap:.35rem;font-size:.9375rem}
 .contact span{color:var(--muted)}
@@ -105,7 +105,6 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
 .skills dt{font-size:.8125rem;line-height:1.9;color:var(--muted)}
 .skills dd{margin:0;font-size:1rem;color:#333}
 
-footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;color:var(--muted)}
 
 @media (max-width:960px){
   .page{grid-template-columns:1fr;gap:0;width:min(40rem,100% - 3rem)}
@@ -264,7 +263,6 @@ footer{border-top:1px solid var(--rule);padding:1.5rem 0 0;font-size:.8125rem;co
       </ol>
     </section>
 
-    <footer>Minh Ha · Victoria, BC · <a class="tl" href="mailto:minhha061104@gmail.com">Email</a></footer>
   </main>
 </div>
 
@@ -307,7 +305,7 @@ function select(t, {focus = false, push = true} = {}) {
   };
   if (reduce.matches || from.hidden) return show();
   from.classList.add('leave');
-  busy = setTimeout(show, 150);
+  busy = setTimeout(show, 230);
 }
 
 tabs.forEach(t => t.addEventListener('click', () => select(t)));
