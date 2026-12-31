@@ -1,133 +1,159 @@
 <!DOCTYPE html>
-<html lang="en" data-type="service">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
-<meta name="page-type" content="service">
-<meta name="site-kind" content="other">
-<title>Minh Ha · Healthcare IT analyst and developer</title>
+<title>Minh Ha, healthcare IT analyst and developer</title>
 <meta name="description" content="Minh Ha, healthcare IT analyst and developer in Victoria, BC.">
-<meta property="og:title" content="Minh Ha · Healthcare IT analyst and developer">
+<meta property="og:title" content="Minh Ha, healthcare IT analyst and developer">
 <meta property="og:description" content="EHR Go-Live support at Island Health, plus dashboards and platforms built on AWS, Moodle and Oracle APEX.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a4be0'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c4539">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c4539'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --surface:#f4f4f4; --ink:#111111; --muted:#4d4d4d; --rule:#e4e4e4;
-  --accent:#1a4be0;
-  --font:"Hanken Grotesk",system-ui,sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --bg:#f6f8f7; --ink:#10201c; --soft:#41524d; --line:rgba(16,32,28,.12);
+  --panel:#0c4539; --on-panel:#eef6f3; --on-panel-soft:#b3d0c6;
+  /* one colour per kind of work, used the same way on every tab */
+  --health:#0f7a63; --learn:#2f5fb3; --barn:#b05f0a;
+  --ease:cubic-bezier(.23,1,.32,1);
 }
+.health{--c:var(--health)} .learn{--c:var(--learn)} .barn{--c:var(--barn)}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--font);-webkit-font-smoothing:antialiased}
-::selection{background:#dfe6fc}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:6px;z-index:10;text-decoration:none}
-.skip:focus{top:1rem}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+::selection{background:#c9e4db}
+:focus-visible{outline:2px solid var(--health);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-64px;background:var(--ink);color:#fff;padding:8px 16px;border-radius:8px;z-index:10}
+.skip:focus{top:16px}
 
-/* text links: underline draws on hover */
-.tl{color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px;transition:color .2s var(--ease),background-size .3s var(--ease)}
-.tl:hover{color:var(--accent);background-size:0 1px;background-position:100% 100%}
+.page{display:grid;grid-template-columns:minmax(300px,30vw) minmax(0,1fr)}
 
-.page{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,38rem);justify-content:space-between;gap:4rem;
-  width:min(72rem,100% - 3rem);margin-inline:auto}
+/* panel */
+.side{position:sticky;top:0;height:100dvh;overflow:auto;background:var(--panel);color:var(--on-panel);padding:64px 40px 40px;display:flex;flex-direction:column}
+.side :focus-visible{outline-color:#fff}
+h1{font-size:clamp(3rem,5vw,4.5rem);font-weight:500;line-height:1;letter-spacing:-.03em}
+.role{margin-top:16px;font-size:1.25rem;line-height:1.35;color:var(--on-panel-soft)}
+.tabs{position:relative;margin:56px -16px 0;display:grid;gap:4px}
+.tab{position:relative;height:44px;padding:0 16px;text-align:left;font-size:1.125rem;color:var(--on-panel-soft);border-radius:10px;transition:color .2s ease,transform .14s var(--ease)}
+.tab[aria-selected="true"]{color:var(--panel);font-weight:500}
+.tab:active{transform:scale(.98)}
+@media (hover:hover){.tab[aria-selected="false"]:hover{color:#fff}}
+.ind{position:absolute;inset:0 0 auto;height:44px;border-radius:10px;background:var(--on-panel);transform:translateY(var(--y,0));transition:transform .42s var(--ease)}
+.contact{margin-top:40px;display:grid;gap:4px;color:var(--on-panel-soft)}
+.contact a{justify-self:start;color:var(--on-panel);text-underline-offset:4px;text-decoration-thickness:1px}
+@media (hover:hover){.contact a:hover{text-decoration-thickness:2px}}
 
-/* left column */
-.side{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:6rem 0 4rem}
-.side h1{margin:0;font-weight:500;font-size:clamp(2.6rem,4.4vw,3.5rem);line-height:1.02;letter-spacing:-.038em}
-.side .role{margin:.9rem 0 0;font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
-/* tabs: a rail with an ink bar that travels to the selected tab */
-.tabs{position:relative;margin:3.5rem 0 0;display:grid;gap:.15rem;justify-items:start;padding-left:1.25rem;border-left:1px solid var(--rule)}
-.tab{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;gap:.75rem;min-height:44px;cursor:pointer;
-  color:var(--muted);font-size:1rem;font-weight:500;letter-spacing:-.005em;
-  transition:color .25s var(--ease),transform .45s var(--ease)}
-.tab .n{font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--muted);opacity:.7;transition:opacity .25s}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--ink);transform:translateX(.35rem)}
-.tab[aria-selected="true"] .n{opacity:1;color:var(--accent)}
-.tab:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-.ind{position:absolute;left:-1.5px;top:0;width:2px;height:var(--h,44px);background:var(--accent);border-radius:2px;
-  transform:translateY(var(--y,0));transition:transform .5s cubic-bezier(.34,1.32,.64,1),height .4s var(--ease)}
+/* content */
+main{padding:64px clamp(32px,6vw,96px) 80px;min-width:0}
+main>section{max-width:44rem}
+[role=tabpanel][hidden]{display:none}
+[role=tabpanel]:focus-visible{outline-offset:16px}
+h2{font-size:2rem;font-weight:500;line-height:1.15;letter-spacing:-.015em}
+.about h2{font-size:clamp(1.75rem,2.9vw,2.625rem);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+.about p{margin-top:16px;color:var(--soft);max-width:40rem}
+.about h2+p{margin-top:24px}
+.about strong{font-weight:500;color:var(--ink)}
 
-/* panels */
-[role="tabpanel"][hidden]{display:none}
-[role="tabpanel"]:focus{outline:none}
+/* roles over time */
+.span{margin-top:48px}
+.lane+.lane{margin-top:16px}
+.lane-top{display:flex;justify-content:space-between;gap:16px;font-size:.9375rem;line-height:24px}
+.lane-top b{font-weight:500}
+.lane-top span{color:var(--soft);text-align:right}
+.track{position:relative;height:32px;margin-top:4px}
+.bar{position:absolute;top:0;bottom:0;left:var(--l);width:calc(var(--w) - 2px);background:var(--c);border-radius:4px;transition:transform .16s var(--ease),filter .16s ease}
+.bar::after{content:"";position:absolute;inset:-6px 0}
+.bar:active{transform:scaleY(.9)}
+@media (hover:hover){.bar:hover{filter:brightness(.82)}}
+.years{position:relative;height:24px;margin-top:12px;border-top:1px solid var(--line);font-size:.875rem;color:var(--soft)}
+.years span{position:absolute;left:var(--l);top:4px;white-space:nowrap}
+.years span:last-child{left:auto;right:0}
+
+/* lists */
+.list{margin-top:40px}
+.item{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:0 24px;padding:24px 0;border-top:1px solid var(--line)}
+.item dt{font-weight:500}
+.item dd{color:var(--soft)}
+.when{color:var(--soft);font-size:.9375rem;line-height:1.75rem;font-variant-numeric:tabular-nums}
+h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
+.org{color:var(--c,var(--soft));font-weight:500}
+.item p:not(.org){margin-top:8px;color:var(--soft)}
+.pts{margin-top:8px;display:grid;gap:4px;color:var(--soft)}
+.pts li{position:relative;padding-left:20px}
+.pts li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.item .tools{margin-top:12px;color:var(--ink);font-size:.9375rem}
+.item.hit{animation:hit 1.4s ease-out}
+@keyframes hit{from{background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 0 0 12px color-mix(in srgb,var(--c) 16%,transparent)}}
+
+/* barn model */
+.model{margin-top:40px}
+.model>p{margin-top:8px;color:var(--soft)}
+.model h3+.org{margin-top:0;color:var(--c)}
+.farm{position:relative;margin-top:24px;height:112px;touch-action:pan-y}
+.farm ol{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(3px,.6vw,8px);height:88px;align-items:end}
+.farm li{height:72px;border-radius:3px;background:linear-gradient(90deg,#ecd9c2 50%,#dfc6a8 50%);transform-origin:bottom;transition:transform .24s var(--ease)}
+.farm li.on{background:linear-gradient(90deg,#c9741a 50%,var(--barn) 50%);transform:scaleY(1.2)}
+.farm li.late{background:none;border:1.5px dashed var(--barn)}
+.farm li.late.on{background:#f5dfc6}
+.farm input{position:absolute;inset:0;width:100%;height:88px;margin:0;opacity:0;cursor:ew-resize}
+.farm:has(input:focus-visible){outline:2px solid var(--barn);outline-offset:6px;border-radius:4px}
+.ends{display:flex;justify-content:space-between;font-size:.875rem;line-height:24px;color:var(--soft)}
+.read{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:16px;margin-top:20px;align-items:end}
+.read dt{font-size:.9375rem;color:var(--soft);line-height:20px}
+.read dd{font-size:1.5rem;font-weight:500;line-height:32px;font-variant-numeric:tabular-nums}
+.plot{display:block;width:100%;height:160px;margin-top:20px;border-bottom:1px solid var(--line);overflow:visible}
+.plot path{fill:none;stroke:var(--barn);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.plot line{stroke:var(--line);vector-effect:non-scaling-stroke}
+.model .note{font-size:.9375rem;min-height:24px;margin-top:8px}
+.note.late{color:#8a4705;font-weight:500}
+
+/* motion: the page moves the way the tab list moves */
 @media (prefers-reduced-motion:no-preference){
-  .enter [data-s]{animation:panelIn .9s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
-  .enter.up [data-s]{animation-name:panelInUp}
-  .leave{animation:panelOut .24s ease-in both}
-  @keyframes panelIn{from{opacity:0;transform:translateY(48px) scale(.96);filter:blur(12px)}}
-  @keyframes panelInUp{from{opacity:0;transform:translateY(-48px) scale(.96);filter:blur(12px)}}
-  @keyframes panelOut{to{opacity:0;transform:translateY(-24px) scale(.98);filter:blur(8px)}}
-  .enter .tools li{animation:tagIn .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i,0) * 90ms + 250ms + var(--j,0) * 45ms)}
-  @keyframes tagIn{from{opacity:0;transform:scale(.6) translateY(8px)}}
+  .enter [data-s]{animation:in .5s var(--ease) both;animation-delay:calc(min(var(--i),5)*50ms)}
+  .leave{animation:out .14s var(--ease) both}
+  @keyframes in{from{opacity:0;transform:translateY(calc(var(--d,1)*48px))}}
+  @keyframes out{to{opacity:0;transform:translateY(calc(var(--d,1)*-20px))}}
+  .enter .bar{animation:grow .7s var(--ease) both;animation-delay:calc(200ms + var(--n)*90ms)}
+  @keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
-.contact{margin-top:2.5rem;display:grid;gap:.35rem;font-size:.9375rem}
-.contact span{color:var(--muted)}
-.contact a{justify-self:start;font-size:1.0625rem;font-weight:500}
-
-/* entrance, once */
-@media (prefers-reduced-motion:no-preference){
-  .side > *{animation:rise .7s var(--ease) both}
-  .side > :nth-child(2){animation-delay:.06s}.side > :nth-child(3){animation-delay:.12s}
-  .side > :nth-child(4){animation-delay:.18s}.side > :nth-child(5){animation-delay:.24s}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){
+  .ind,.farm li,.tab,.bar{transition:none}
+  .enter{animation:fade .2s ease}
+  @keyframes fade{from{opacity:0}}
 }
 
-/* right column */
-main{padding:6rem 0 3rem;min-height:100dvh;display:flex;flex-direction:column}
-main section{padding-bottom:4rem;flex:1}
-main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
-.about p{margin:0 0 1.1rem;color:#333}
-.about p:last-child{margin:0}
-.about strong{font-weight:600;color:var(--ink)}
-
-.list{list-style:none;margin:0;padding:0;display:grid;gap:2.75rem}
-.item{display:grid;grid-template-columns:8.5rem 1fr;gap:0 1.5rem}
-.when{font-size:.8125rem;line-height:1.9;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.item h3{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.4;letter-spacing:-.005em}
-.item h3 .org{font-weight:400;color:var(--muted)}
-.item p{margin:.5rem 0 0;color:#333;font-size:1rem}
-.pts{list-style:disc;margin:.5rem 0 0;padding:0 0 0 1.1rem;color:#333;font-size:1rem;display:grid;gap:.3rem}
-.pts li::marker{color:var(--accent)}
-.tools{margin:.75rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;font-size:.8125rem;color:var(--accent);font-weight:500}
-.tools li{padding:.15rem .55rem;border-radius:4px;background:#eef2fd}
-
-.skills{margin:0;display:grid;gap:1.5rem}
-.skills div{display:grid;grid-template-columns:8.5rem 1fr;gap:0 1.5rem}
-.skills dt{font-size:.8125rem;line-height:1.9;color:var(--muted)}
-.skills dd{margin:0;font-size:1rem;color:#333}
-
-
-@media (max-width:960px){
-  .page{grid-template-columns:minmax(0,1fr);gap:0;width:min(40rem,100% - 3rem)}
-  .side{position:static;height:auto;padding:4rem 0 0;display:contents}
-  .side > h1{padding-top:3.5rem}
-  .side nav{order:5;position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:2rem -1.5rem 0;padding:0 1.5rem;border-bottom:1px solid var(--rule)}
-  .tabs{margin:0;padding:0 2.5rem 0 0;border:0;display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none;
-    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 3rem),transparent)}
+@media (max-width:900px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .side{display:contents}
+  .top,.contact{background:var(--panel);color:var(--on-panel-soft);padding:0 24px}
+  .top{padding-top:48px}
+  .top h1{color:var(--on-panel)}
+  .contact{margin:0;padding-top:20px;padding-bottom:32px;order:1}
+  .side nav{order:2;position:sticky;top:0;z-index:5;background:rgba(246,248,247,.86);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+  .side nav :focus-visible{outline-color:var(--health);outline-offset:-2px}
+  .tabs{margin:0;padding:8px 40px 8px 12px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none;min-height:48px;font-size:.9375rem}
-  .tab .n{display:none}
-  .tab[aria-selected="true"]{transform:none}
-  .ind{top:auto;bottom:-1px;left:0;height:2px;width:var(--w,40px);transform:translateX(var(--x,0))}
-  .contact{order:4;margin-top:1.5rem}
-  main{order:6;padding-top:2.5rem;min-height:0}
-  main section{padding-bottom:3.5rem}
+  .tab{flex:none;padding:0 12px;font-size:1rem;color:var(--soft)}
+  .tab[aria-selected="true"]{color:#fff}
+  @media (hover:hover){.tab[aria-selected="false"]:hover{color:var(--ink)}}
+  .ind{inset:8px auto auto 0;width:var(--w,64px);background:var(--panel);transform:translateX(var(--x,12px));transition:transform .42s var(--ease),width .42s var(--ease)}
+  main{order:3;padding:32px 24px 64px}
+  main>section{max-width:40rem}
 }
 @media (max-width:560px){
-  .item,.skills div{grid-template-columns:1fr}
-  .when,.skills dt{margin-bottom:.15rem}
+  .item{grid-template-columns:minmax(0,1fr)}
+  .read{grid-template-columns:1fr 1fr}
 }
+@media (max-width:900px) and (prefers-reduced-transparency:reduce){.side nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -135,8 +161,10 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
 
 <div class="page">
   <header class="side">
-    <h1>Minh Ha</h1>
-    <p class="role">Healthcare IT analyst and developer</p>
+    <div class="top">
+      <h1>Minh Ha</h1>
+      <p class="role">Healthcare IT analyst and developer</p>
+    </div>
     <nav aria-label="Sections">
       <div class="tabs" role="tablist" aria-label="Sections" aria-orientation="vertical">
         <span class="ind" aria-hidden="true"></span>
@@ -149,58 +177,76 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
     </nav>
     <div class="contact">
       <span>Victoria, BC</span>
-      <a class="tl" href="mailto:minhha061104@gmail.com">minhha061104@gmail.com</a>
+      <a href="mailto:minhha061104@gmail.com">minhha061104@gmail.com</a>
     </div>
   </header>
 
   <main id="main">
     <section id="about" class="about" role="tabpanel" aria-labelledby="t-about" tabindex="0">
-      <h2 id="about-h">About</h2>
-      <p>I help hospitals and learning teams get their systems live, then build the reports and tools that keep them running.</p>
+      <h2>I help hospitals and learning teams get their systems live, then build the reports and tools that keep them running.</h2>
       <p>I started at <strong>Island Health</strong> in 2024, tracking incident tickets through an EHR Go-Live while clinicians moved onto the new system. Over the next year I supported order-entry activations at Royal Jubilee and Victoria General Hospital, and built the Power BI reports leadership used to decide which physician education sessions to change.</p>
       <p>Since then I've been the developer behind a <strong>Moodle learning platform</strong> with learners in four countries, and I built an <strong>AWS dashboard</strong> that watches 20 poultry barns. I finish my BSc in Computer Science and Health Information Science at UVic in August 2026.</p>
+      <div class="span" role="group" aria-label="Roles since May 2024">
+        <div class="lane health">
+          <div class="lane-top"><b>Island Health</b><span>Three roles</span></div>
+          <div class="track">
+            <button class="bar" data-job="j-golive" data-from="2024-05-01" data-to="2024-09-15" aria-label="Go-Live support, May to September 2024"></button>
+            <button class="bar" data-job="j-cmio" data-from="2024-09-15" data-to="2025-01-01" aria-label="Office of the CMIO, September to December 2024"></button>
+            <button class="bar" data-job="j-provider" data-from="2025-01-01" data-to="2025-05-01" aria-label="Provider Experience, January to April 2025"></button>
+          </div>
+        </div>
+        <div class="lane learn">
+          <div class="lane-top"><b>The Code Brokers</b><span>System Developer</span></div>
+          <div class="track"><button class="bar" data-job="j-code" data-from="2024-09-01" aria-label="System Developer, September 2024 to present"></button></div>
+        </div>
+        <div class="lane barn">
+          <div class="lane-top"><b>Farmcrest Foods</b><span>Software Developer</span></div>
+          <div class="track"><button class="bar" data-job="j-farm" data-from="2025-09-01" aria-label="Software Developer, September 2025 to present"></button></div>
+        </div>
+        <div class="years" aria-hidden="true"><span data-at="2024-05-01">May 2024</span><span data-at="2025-01-01">2025</span><span data-at="2026-01-01">2026</span><span>Now</span></div>
+      </div>
     </section>
 
     <section id="experience" role="tabpanel" aria-labelledby="t-experience" tabindex="0" hidden>
       <h2 id="exp-h">Experience</h2>
       <ol class="list">
-        <li class="item">
+        <li class="item learn" id="j-code">
           <span class="when">Sep 2024 – Present</span>
           <div>
-            <h3>System Developer <span class="org">· The Code Brokers (Funeral Learning Hub)</span></h3>
+            <h3>System Developer</h3><p class="org">The Code Brokers (Funeral Learning Hub)</p>
             <ul class="pts"><li>Run a Moodle learning management system for learners in New Zealand, the UK, Australia and the US</li><li>Set up roles and course access per region</li><li>Built an Oracle APEX dashboard for continuing professional development credit and SQL time-on-course reports</li><li>Added an AI assistant inside Moodle and a Jira Cloud integration</li></ul>
-            <ul class="tools" aria-label="Tools"><li>Moodle</li><li>Oracle APEX</li><li>SQL</li><li>Jira Cloud</li></ul>
+            <p class="tools">Moodle, Oracle APEX, SQL, Jira Cloud</p>
           </div>
         </li>
-        <li class="item">
+        <li class="item barn" id="j-farm">
           <span class="when">Sep 2025 – Present</span>
           <div>
-            <h3>Software Developer <span class="org">· Farmcrest Foods</span></h3>
+            <h3>Software Developer</h3><p class="org">Farmcrest Foods</p>
             <ul class="pts"><li>Built and deployed a barn monitoring dashboard on the Robotics and AI Dataset team</li><li>Turned live drinker, feeder and bird data into trend charts and alerts</li><li>Replaced manual barn checks</li><li>Used Node-RED with AWS IoT Core to monitor and control barn feeders and drinkers</li></ul>
-            <ul class="tools" aria-label="Tools"><li>React</li><li>AWS Lambda</li><li>API Gateway</li><li>DynamoDB</li><li>IoT Core</li><li>Node-RED</li></ul>
+            <p class="tools">React, AWS Lambda, API Gateway, DynamoDB, IoT Core, Node-RED</p>
           </div>
         </li>
-        <li class="item">
+        <li class="item health" id="j-provider">
           <span class="when">Jan – Apr 2025</span>
           <div>
-            <h3>Co-op Analyst, Provider Experience <span class="org">· Island Health</span></h3>
+            <h3>Co-op Analyst, Provider Experience</h3><p class="org">Island Health</p>
             <ul class="pts"><li>Built Excel and Power BI dashboards from physician engagement data</li><li>Wrote VBA that replaced a manual weekly data update</li><li>Helped office assistants and providers get into EMR Connect</li></ul>
-            <ul class="tools" aria-label="Tools"><li>Power BI</li><li>Excel</li><li>VBA</li></ul>
+            <p class="tools">Power BI, Excel, VBA</p>
           </div>
         </li>
-        <li class="item">
+        <li class="item health" id="j-cmio">
           <span class="when">Sep – Dec 2024</span>
           <div>
-            <h3>Co-op Analyst, Office of the CMIO <span class="org">· Island Health</span></h3>
+            <h3>Co-op Analyst, Office of the CMIO</h3><p class="org">Island Health</p>
             <ul class="pts"><li>Supported Clinical Documentation and Computerized Physician Order Entry activations at Royal Jubilee and Victoria General Hospital</li><li>Tracked scheduling and budget for the Chief Medical Information Officer's office</li><li>Reorganised the office's shared files</li></ul>
           </div>
         </li>
-        <li class="item">
+        <li class="item health" id="j-golive">
           <span class="when">May – Sep 2024</span>
           <div>
-            <h3>Junior Project Analyst, Go-Live Support <span class="org">· Island Health</span></h3>
+            <h3>Junior Project Analyst, Go-Live Support</h3><p class="org">Island Health</p>
             <ul class="pts"><li>Logged and routed incident tickets in Jira and ServiceNow during a major EHR Go-Live</li><li>Took calls from clinical staff over Webex</li><li>Helped restore devices during the global CrowdStrike outage</li></ul>
-            <ul class="tools" aria-label="Tools"><li>Jira</li><li>ServiceNow</li><li>Cerner PowerChart</li><li>Confluence</li></ul>
+            <p class="tools">Jira, ServiceNow, Cerner PowerChart, Confluence</p>
           </div>
         </li>
       </ol>
@@ -208,21 +254,31 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
 
     <section id="projects" role="tabpanel" aria-labelledby="t-projects" tabindex="0" hidden>
       <h2 id="pr-h">Projects</h2>
+      <div class="model barn">
+        <h3>Barn monitoring dashboard</h3><p class="org">Farmcrest Foods, 2025</p>
+        <p>A React dashboard on S3 for 20 poultry barns. A Node.js Lambda behind API Gateway pulls seven days of readings from DynamoDB into trend charts, a flock uniformity figure and stale-data warnings.</p>
+        <div class="farm">
+          <ol aria-hidden="true"></ol>
+          <input type="range" min="1" max="20" value="6" aria-label="Choose a barn">
+          <div class="ends" aria-hidden="true"><span>Barn 1</span><span>Drag across the barns</span><span>Barn 20</span></div>
+        </div>
+        <dl class="read">
+          <div><dt>Showing</dt><dd data-r="name"></dd></div>
+          <div><dt>Water, 24 h</dt><dd data-r="water"></dd></div>
+          <div><dt>Feed, 24 h</dt><dd data-r="feed"></dd></div>
+          <div><dt>Uniformity</dt><dd data-r="uni"></dd></div>
+        </dl>
+        <svg class="plot" viewBox="0 0 664 160" preserveAspectRatio="none" role="img" aria-label="Water use over seven days for the chosen barn"></svg>
+        <div class="ends" aria-hidden="true"><span>7 days ago</span><span>Water use, sample readings</span><span>Now</span></div>
+        <p class="note"></p>
+      </div>
       <ol class="list">
-        <li class="item">
-          <span class="when">2025</span>
-          <div>
-            <h3>Barn monitoring dashboard <span class="org">· Farmcrest Foods</span></h3>
-            <p>A React dashboard on S3 for 20 poultry barns. A Node.js Lambda behind API Gateway pulls seven days of readings from DynamoDB into trend charts, a flock uniformity figure and stale-data warnings.</p>
-            <ul class="tools" aria-label="Tools"><li>React</li><li>Node.js</li><li>AWS</li><li>DynamoDB</li></ul>
-          </div>
-        </li>
         <li class="item">
           <span class="when">UVic</span>
           <div>
             <h3>Digital health database</h3>
             <p>Patient registration and record storage, built in Oracle APEX on a SQL schema.</p>
-            <ul class="tools" aria-label="Tools"><li>Oracle APEX</li><li>SQL</li></ul>
+            <p class="tools">Oracle APEX, SQL</p>
           </div>
         </li>
         <li class="item">
@@ -230,7 +286,7 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
           <div>
             <h3>VR training environment for medical staff</h3>
             <p>A simulation for training hospital staff, modelled in Blender and built in Unreal Engine 5.</p>
-            <ul class="tools" aria-label="Tools"><li>Unreal Engine 5</li><li>Blender</li><li>C</li></ul>
+            <p class="tools">Unreal Engine 5, Blender, C</p>
           </div>
         </li>
       </ol>
@@ -238,12 +294,12 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
 
     <section id="skills" role="tabpanel" aria-labelledby="t-skills" tabindex="0" hidden>
       <h2 id="sk-h">Skills</h2>
-      <dl class="skills">
-        <div><dt>Analysis</dt><dd>Requirements gathering, workflow and systems analysis, ticket tracking, budget tracking, documentation</dd></div>
-        <div><dt>Implementation</dt><dd>Go-Live support, rollouts with rollback points, end-user training, troubleshooting; Cerner PowerChart, FirstNet and Advance</dd></div>
-        <div><dt>Data</dt><dd>Power BI, Excel, Oracle APEX, SQL (CTEs, ad-hoc reports), DynamoDB, Visio, VBA</dd></div>
-        <div><dt>Platforms</dt><dd>Moodle, AWS (Lambda, API Gateway, S3, IoT Core), SharePoint, Confluence, Git, Linux</dd></div>
-        <div><dt>Languages</dt><dd>JavaScript, React, Node.js, Python, SQL, Java, C, R</dd></div>
+      <dl class="list">
+        <div class="item"><dt>Analysis</dt><dd>Requirements gathering, workflow and systems analysis, ticket tracking, budget tracking, documentation</dd></div>
+        <div class="item"><dt>Implementation</dt><dd>Go-Live support, rollouts with rollback points, end-user training, troubleshooting; Cerner PowerChart, FirstNet and Advance</dd></div>
+        <div class="item"><dt>Data</dt><dd>Power BI, Excel, Oracle APEX, SQL (CTEs, ad-hoc reports), DynamoDB, Visio, VBA</dd></div>
+        <div class="item"><dt>Platforms</dt><dd>Moodle, AWS (Lambda, API Gateway, S3, IoT Core), SharePoint, Confluence, Git, Linux</dd></div>
+        <div class="item"><dt>Languages</dt><dd>JavaScript, React, Node.js, Python, SQL, Java, C, R</dd></div>
       </dl>
     </section>
 
@@ -252,15 +308,15 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
       <ol class="list">
         <li class="item">
           <span class="when">2022 – 2026</span>
-          <div><h3>BSc, Computer Science and Health Information Science <span class="org">· University of Victoria</span></h3></div>
+          <div><h3>BSc, Computer Science and Health Information Science</h3><p class="org">University of Victoria</p></div>
         </li>
         <li class="item">
           <span class="when">2021 – 2022</span>
-          <div><h3>Volunteer <span class="org">· The Heights at Mt. View</span></h3><p>Planned and led activities and events for residents with the senior housing staff.</p></div>
+          <div><h3>Volunteer</h3><p class="org">The Heights at Mt. View</p><p>Planned and led activities and events for residents with the senior housing staff.</p></div>
         </li>
         <li class="item">
           <span class="when">2019 – 2020</span>
-          <div><h3>Volunteer <span class="org">· Victoria General Hospital</span></h3><p>Worked with medical staff on patient needs and ran recreational activities for patients.</p></div>
+          <div><h3>Volunteer</h3><p class="org">Victoria General Hospital</p><p>Worked with medical staff on patient needs and ran recreational activities for patients.</p></div>
         </li>
       </ol>
     </section>
@@ -269,62 +325,122 @@ main h2{margin:0 0 1.75rem;font-size:1.375rem;font-weight:500;line-height:1.2;le
 </div>
 
 <script>
-const tabs = [...document.querySelectorAll('.tab')];
-const ind = document.querySelector('.ind');
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const tabs = $$('.tab'), ind = $('.ind');
 const panelOf = t => document.getElementById(t.getAttribute('aria-controls'));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-// number the pieces of every panel so they stagger in
-document.querySelectorAll('[role="tabpanel"]').forEach(p => {
-  [...p.querySelectorAll(':scope > h2, :scope > p, .list > li, .skills > div')].forEach((el, i) => {
-    el.dataset.s = ''; el.style.setProperty('--i', i);
-    el.querySelectorAll('.tools li').forEach((t, j) => { t.style.setProperty('--i', i); t.style.setProperty('--j', j); });
-  });
+// roles over time, drawn to scale up to today
+const T0 = +new Date('2024-05-01'), T1 = Date.now(), pct = d => (new Date(d) - T0) / (T1 - T0) * 100 + '%';
+$$('.bar').sort((a, b) => a.dataset.from < b.dataset.from ? -1 : 1).forEach((b, n) => {
+  const from = pct(b.dataset.from), to = b.dataset.to ? pct(b.dataset.to) : '100%';
+  b.style.cssText = `--l:${from};--w:calc(${to} - ${from});--n:${n}`;
+  const out = $('span', b.closest('.lane')), rest = out.textContent;
+  const say = on => out.textContent = on ? b.getAttribute('aria-label') : rest;
+  b.onpointerenter = e => e.pointerType === 'mouse' && say(true);
+  b.onfocus = () => say(true);
+  b.onpointerleave = b.onblur = () => say(false);
+  b.onclick = () => select(tabs[1], {then: b.dataset.job});
 });
+$$('[data-at]').forEach(y => y.style.setProperty('--l', pct(y.dataset.at)));
+
+// pieces of each panel, for the stagger
+$$('[role=tabpanel]').forEach(p => $$(':scope > h2, :scope > p, .span, .model, .item', p).forEach((el, i) => {
+  el.dataset.s = ''; el.style.setProperty('--i', i);
+}));
 
 function moveInd(t) {
-  const horizontal = matchMedia('(max-width: 960px)').matches;
-  if (horizontal) { ind.style.setProperty('--x', t.offsetLeft + 'px'); ind.style.setProperty('--w', t.offsetWidth + 'px'); }
-  else { ind.style.setProperty('--y', t.offsetTop + 'px'); ind.style.setProperty('--h', t.offsetHeight + 'px'); }
+  ind.style.setProperty('--y', t.offsetTop + 'px');
+  ind.style.setProperty('--x', t.offsetLeft + 'px');
+  ind.style.setProperty('--w', t.offsetWidth + 'px');
 }
 
 let current = tabs[0], busy;
-function select(t, {focus = false, push = true} = {}) {
+function select(t, {focus = false, push = true, then} = {}) {
   if (t === current) return;
-  const down = tabs.indexOf(t) > tabs.indexOf(current);
-  const from = panelOf(current), to = panelOf(t);
+  const d = tabs.indexOf(t) > tabs.indexOf(current) ? 1 : -1, to = panelOf(t);
   tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
   current = t; moveInd(t);
-  if (focus) t.focus();
-  t.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth'});
+  if (focus) t.focus({preventScroll: true});
+  const strip = $('.tabs');
+  strip.scrollTo({left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth'});
   if (push) history.replaceState(null, '', '#' + to.id);
   clearTimeout(busy);
   const show = () => {
-    document.querySelectorAll('[role="tabpanel"]').forEach(p => { p.hidden = p !== to; p.classList.remove('leave', 'enter', 'up'); });
-    void to.offsetWidth; to.classList.add('enter'); if (!down) to.classList.add('up');
-    const top = document.querySelector('main').getBoundingClientRect().top;
-    if (top < 0) scrollBy({top: top - 60, behavior: 'auto'});
+    $$('[role=tabpanel]').forEach(p => { p.hidden = p !== to; p.classList.remove('leave', 'enter'); });
+    to.style.setProperty('--d', d); void to.offsetWidth; to.classList.add('enter');
+    const top = $('main').getBoundingClientRect().top;
+    if (top < 0) scrollBy(0, top - 60);
+    if (then) {
+      const job = document.getElementById(then);
+      job.tabIndex = -1; job.focus({preventScroll: true});
+      job.scrollIntoView({block: 'center'});
+      job.classList.remove('hit'); void job.offsetWidth; job.classList.add('hit');
+    }
   };
-  if (reduce.matches || from.hidden) return show();
-  from.classList.add('leave');
-  busy = setTimeout(show, 230);
+  const shown = $('[role=tabpanel]:not([hidden])');
+  if (reduce.matches || !push) return show();
+  shown.style.setProperty('--d', d); shown.classList.add('leave');
+  busy = setTimeout(show, 130);
 }
-
 tabs.forEach(t => t.addEventListener('click', () => select(t)));
-document.querySelector('.tabs').addEventListener('keydown', e => {
+$('.tabs').addEventListener('keydown', e => {
   const i = tabs.indexOf(document.activeElement); if (i < 0) return;
   const k = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
-  let n = k ? (i + k + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+  const n = k ? (i + k + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
   if (n < 0) return; e.preventDefault(); select(tabs[n], {focus: true});
 });
 
-// open the tab named in the link (#experience), and keep the bar in place on resize
+// barn model: made-up readings, one every two hours for seven days
+const N = 84, LATE = 13;
+const water = b => Array.from({length: N}, (_, i) => {
+  const h = i * 2 % 24, awake = Math.max(0, Math.sin((h - 4) / 20 * Math.PI));
+  const wobble = Math.sin(i * 1.7 + b * 2.3) * 12 + Math.sin(i * .61 + b * 5.1) * 9;
+  return Math.max(6, 24 + awake * (150 + (b * 37 % 60) + i * .8) + awake * wobble);
+});
+const farm = $('.farm ol'), range = $('.farm input'), plot = $('.plot'), out = k => $(`[data-r=${k}]`);
+farm.innerHTML = Array.from({length: 20}, (_, i) => `<li class="${i + 1 === LATE ? 'late' : ''}"></li>`).join('');
+plot.innerHTML = '<line x2="664" y1="40" y2="40"/><line x2="664" y1="100" y2="100"/><path/>';
+let x = water(+range.value), v = x.map(() => 0), goal = x, raf = 0, last = 0;
+const draw = () => {
+  const n = +range.value === LATE ? N - 5 : N;
+  $('path', plot).setAttribute('d', 'M' + x.slice(0, n).map((y, i) => `${(i * 664 / (N - 1)).toFixed(1)} ${(158 - y * .5).toFixed(1)}`).join('L'));
+};
+// critically damped spring, so a new barn picks the line up from wherever it is
+function step(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 30) / 2, w = 18; last = now;
+  let moving = false;
+  for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) {
+    v[i] += (w * w * (goal[i] - x[i]) - 2 * w * v[i]) * dt; x[i] += v[i] * dt;
+    if (Math.abs(goal[i] - x[i]) > .1 || Math.abs(v[i]) > .1) moving = true;
+  }
+  draw(); raf = moving ? requestAnimationFrame(step) : 0;
+}
+function pick() {
+  const b = +range.value, late = b === LATE;
+  [...farm.children].forEach((li, i) => li.classList.toggle('on', i + 1 === b));
+  goal = water(b);
+  const day = goal.slice(-12).reduce((a, y) => a + y * 2, 0), n = y => Math.round(y).toLocaleString('en-CA');
+  range.setAttribute('aria-valuetext', 'Barn ' + b + (late ? ', readings are late' : ''));
+  out('name').textContent = 'Barn ' + b;
+  out('water').textContent = late ? 'Late' : n(day) + ' L';
+  out('feed').textContent = late ? 'Late' : n(day / 1.8) + ' kg';
+  out('uni').textContent = 78 + b * 7 % 11 + '%';
+  const note = $('.note');
+  note.classList.toggle('late', late);
+  note.textContent = late ? 'No reading for 10 hours. Check the sensor in barn 13.' : 'A small model of the dashboard, not live farm data.';
+  if (reduce.matches) { x = goal.slice(); draw(); }
+  else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+}
+range.addEventListener('input', pick);
+draw(); pick();
+
+// open the tab named in the link (#experience), keep the marker in place on resize
 const start = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
-if (start) select(start, {push: false});
+if (start) select(start, {push: false}); else panelOf(current).classList.add('enter');
 document.fonts.ready.then(() => moveInd(current));
 addEventListener('resize', () => moveInd(current));
 moveInd(current);
-panelOf(current).classList.add('enter');
 </script>
 </body>
 </html>
