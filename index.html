@@ -55,7 +55,7 @@ h1{font-size:clamp(3rem,5vw,4.5rem);font-weight:500;line-height:1;letter-spacing
 main{padding:64px clamp(32px,6vw,96px) 80px;min-width:0}
 main>section{max-width:44rem}
 [role=tabpanel][hidden]{display:none}
-[role=tabpanel]:focus-visible{outline-offset:16px}
+[role=tabpanel]{scroll-margin-top:96px}
 h2{font-size:2rem;font-weight:500;line-height:1.15;letter-spacing:-.015em}
 .about h2{font-size:clamp(1.75rem,2.9vw,2.625rem);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
 .about p{margin-top:16px;color:var(--soft);max-width:40rem}
@@ -96,6 +96,7 @@ h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
 /* barn model */
 .model{margin-top:40px}
 .model>p{margin-top:8px;color:var(--soft)}
+.model>.tools{color:var(--ink);font-size:.9375rem}
 .model h3+.org{margin-top:0;color:var(--c)}
 .farm{position:relative;margin-top:24px;height:112px;touch-action:pan-y}
 .farm ol{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(3px,.6vw,8px);height:88px;align-items:end}
@@ -110,10 +111,12 @@ h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
 .read dt{font-size:.9375rem;color:var(--soft);line-height:20px}
 .read dd{font-size:1.5rem;font-weight:500;line-height:32px;font-variant-numeric:tabular-nums}
 .plot{display:block;width:100%;height:160px;margin-top:20px;border-bottom:1px solid var(--line);overflow:visible}
-.plot path{fill:none;stroke:var(--barn);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.plot path{fill:none;stroke:var(--barn);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.plot .bird{stroke:#7d918b;stroke-width:2}
+.k-line::before,.k-bird::before{content:"";display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:var(--barn)}
+.k-bird::before{background:#7d918b}
 .plot line{stroke:var(--line);vector-effect:non-scaling-stroke}
-.model .note{font-size:.9375rem;min-height:24px;margin-top:8px}
-.note.late{color:#8a4705;font-weight:500}
+.model .note{margin-top:12px;min-height:28px;font-size:1.125rem;font-weight:500;color:var(--ink)}
 
 /* motion: the page moves the way the tab list moves */
 @media (prefers-reduced-motion:no-preference){
@@ -182,7 +185,7 @@ h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
   </header>
 
   <main id="main">
-    <section id="about" class="about" role="tabpanel" aria-labelledby="t-about" tabindex="0">
+    <section id="about" class="about" role="tabpanel" aria-labelledby="t-about">
       <h2>I help hospitals and learning teams get their systems live, then build the reports and tools that keep them running.</h2>
       <p>I started at <strong>Island Health</strong> in 2024, tracking incident tickets through an EHR Go-Live while clinicians moved onto the new system. Over the next year I supported order-entry activations at Royal Jubilee and Victoria General Hospital, and built the Power BI reports leadership used to decide which physician education sessions to change.</p>
       <p>Since then I've been the developer behind a <strong>Moodle learning platform</strong> with learners in four countries, and I built an <strong>AWS dashboard</strong> that watches 20 poultry barns. I graduated from UVic in 2026 with a BSc in Computer Science and Health Information Science.</p>
@@ -207,14 +210,14 @@ h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
       </div>
     </section>
 
-    <section id="experience" role="tabpanel" aria-labelledby="t-experience" tabindex="0" hidden>
+    <section id="experience" role="tabpanel" aria-labelledby="t-experience" hidden>
       <h2 id="exp-h">Experience</h2>
       <ol class="list">
         <li class="item learn" id="j-code">
           <span class="when">Sep 2024 – Present</span>
           <div>
             <h3>System Developer</h3><p class="org">The Code Brokers (Funeral Learning Hub)</p>
-            <ul class="pts"><li>Run a Moodle learning management system for learners in New Zealand, the UK, Australia and the US</li><li>Set up roles and course access per region</li><li>Built an Oracle APEX dashboard for continuing professional development credit and SQL time-on-course reports</li><li>Added an AI assistant inside Moodle and a Jira Cloud integration</li></ul>
+            <ul class="pts"><li>Run a Moodle learning management system for learners in New Zealand, the UK, Australia and the US</li><li>Set up roles and course access per region</li><li>Built an Oracle APEX dashboard for continuing professional development credit and SQL time-on-course reports</li><li>Added an AI assistant inside Moodle and a Jira Cloud integration</li><li>Building a new platform on AWS to replace Moodle</li></ul>
             <p class="tools">Moodle, Oracle APEX, SQL, Jira Cloud</p>
           </div>
         </li>
@@ -252,11 +255,12 @@ h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
       </ol>
     </section>
 
-    <section id="projects" role="tabpanel" aria-labelledby="t-projects" tabindex="0" hidden>
+    <section id="projects" role="tabpanel" aria-labelledby="t-projects" hidden>
       <h2 id="pr-h">Projects</h2>
       <div class="model barn">
-        <h3>Barn monitoring dashboard</h3><p class="org">Farmcrest Foods, 2025</p>
-        <p>A React dashboard on S3 for 20 poultry barns. A Node.js Lambda behind API Gateway pulls seven days of readings from DynamoDB into trend charts, a flock uniformity figure and stale-data warnings.</p>
+        <h3>Barn monitoring dashboard</h3><p class="org">Farmcrest Foods, in progress</p>
+        <p>A dashboard for a 20-barn poultry farm, made for farmers on their phones. Cameras measure the drinker line and the birds, and each barn says whether to raise or lower the line.</p>
+        <p class="tools">React, Three.js, Node.js, AWS Lambda, DynamoDB</p>
         <div class="farm">
           <ol aria-hidden="true"></ol>
           <input type="range" min="1" max="20" value="6" aria-label="Choose a barn">
@@ -264,15 +268,24 @@ h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
         </div>
         <dl class="read">
           <div><dt>Showing</dt><dd data-r="name"></dd></div>
-          <div><dt>Water, 24 h</dt><dd data-r="water"></dd></div>
-          <div><dt>Feed, 24 h</dt><dd data-r="feed"></dd></div>
+          <div><dt class="k-line">Drinker line</dt><dd data-r="line"></dd></div>
+          <div><dt class="k-bird">Bird height</dt><dd data-r="bird"></dd></div>
           <div><dt>Uniformity</dt><dd data-r="uni"></dd></div>
         </dl>
-        <svg class="plot" viewBox="0 0 664 160" preserveAspectRatio="none" role="img" aria-label="Water use over seven days for the chosen barn"></svg>
-        <div class="ends" aria-hidden="true"><span>7 days ago</span><span>Water use, sample readings</span><span>Now</span></div>
-        <p class="note"></p>
+        <svg class="plot" viewBox="0 0 664 160" preserveAspectRatio="none" role="img" aria-label="Drinker line and bird height by day for the chosen barn"></svg>
+        <div class="ends" aria-hidden="true"><span>Day 1</span><span>One flock, sample readings</span><span>Day 45</span></div>
+        <p class="note" aria-live="polite"></p>
+        <p>This is a small model of the dashboard, not live farm data.</p>
       </div>
       <ol class="list">
+        <li class="item learn">
+          <span class="when">In progress</span>
+          <div>
+            <h3>A learning platform to replace Moodle</h3><p class="org">The Code Brokers (Funeral Learning Hub)</p>
+            <ul class="pts"><li>Building it from scratch for funeral firms in the UK, Australia and New Zealand</li><li>Gives each company its own logo, colours, courses and sign-up code</li><li>Runs SCORM lessons, quizzes, assignments, certificates and professional development records</li><li>Shows managers who is on track and who is overdue</li><li>Includes an import tool to bring companies and learners over from Moodle</li></ul>
+            <p class="tools">React, TypeScript, Fastify, PostgreSQL, AWS</p>
+          </div>
+        </li>
         <li class="item">
           <span class="when">UVic</span>
           <div>
@@ -292,7 +305,7 @@ h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
       </ol>
     </section>
 
-    <section id="skills" role="tabpanel" aria-labelledby="t-skills" tabindex="0" hidden>
+    <section id="skills" role="tabpanel" aria-labelledby="t-skills" hidden>
       <h2 id="sk-h">Skills</h2>
       <dl class="list">
         <div class="item"><dt>Analysis</dt><dd>Requirements gathering, workflow and systems analysis, ticket tracking, budget tracking, documentation</dd></div>
@@ -303,7 +316,7 @@ h3{font-size:1.25rem;font-weight:500;line-height:1.75rem}
       </dl>
     </section>
 
-    <section id="education" role="tabpanel" aria-labelledby="t-education" tabindex="0" hidden>
+    <section id="education" role="tabpanel" aria-labelledby="t-education" hidden>
       <h2 id="ed-h">Education and volunteering</h2>
       <ol class="list">
         <li class="item">
@@ -391,26 +404,31 @@ $('.tabs').addEventListener('keydown', e => {
   if (n < 0) return; e.preventDefault(); select(tabs[n], {focus: true});
 });
 
-// barn model: made-up readings, one every two hours for seven days
-const N = 84, LATE = 13;
-const water = b => Array.from({length: N}, (_, i) => {
-  const h = i * 2 % 24, awake = Math.max(0, Math.sin((h - 4) / 20 * Math.PI));
-  const wobble = Math.sin(i * 1.7 + b * 2.3) * 12 + Math.sin(i * .61 + b * 5.1) * 9;
-  return Math.max(6, 24 + awake * (150 + (b * 37 % 60) + i * .8) + awake * wobble);
-});
+// barn model: made-up heights in millimetres, one reading a day for a 45-day flock.
+// Birds grow smoothly; the drinker line is moved by hand, so it climbs in steps.
+const N = 45, LATE = 13;
+const flock = b => {
+  const age = 18 + b * 11 % 27, size = 1 + (b * 7 % 9 - 4) / 100;
+  const bird = Array.from({length: N}, (_, d) => size * (45 + 330 / (1 + Math.exp(-(d - 23) / 7.5))));
+  const line = bird.map((_, d) => { const set = d - (d + b) % 5; return bird[Math.max(0, set)] * 1.12 + (b * 13 % 5 - 1) * 5; });
+  return {age, bird, line};
+};
 const farm = $('.farm ol'), range = $('.farm input'), plot = $('.plot'), out = k => $(`[data-r=${k}]`);
 farm.innerHTML = Array.from({length: 20}, (_, i) => `<li class="${i + 1 === LATE ? 'late' : ''}"></li>`).join('');
-plot.innerHTML = '<line x2="664" y1="40" y2="40"/><line x2="664" y1="100" y2="100"/><path/>';
-let x = water(+range.value), v = x.map(() => 0), goal = x, raf = 0, last = 0;
+plot.innerHTML = '<line x2="664" y1="40" y2="40"/><line x2="664" y1="100" y2="100"/><path class="bird"/><path/>';
+const flat = f => [...f.line, ...f.bird, f.age]; // the flock's age springs too, so the lines grow or shrink
+let x = flat(flock(+range.value)), v = x.map(() => 0), goal = x, raf = 0, last = 0;
 const draw = () => {
-  const n = +range.value === LATE ? N - 5 : N;
-  $('path', plot).setAttribute('d', 'M' + x.slice(0, n).map((y, i) => `${(i * 664 / (N - 1)).toFixed(1)} ${(158 - y * .5).toFixed(1)}`).join('L'));
+  const n = Math.max(2, Math.round(x[2 * N]));
+  const path = y => 'M' + y.slice(0, n).map((h, i) => `${(i * 664 / (N - 1)).toFixed(1)} ${(158 - h * .36).toFixed(1)}`).join('L');
+  const [bird, line] = $$('path', plot);
+  line.setAttribute('d', path(x.slice(0, N))); bird.setAttribute('d', path(x.slice(N, 2 * N)));
 };
 // critically damped spring, so a new barn picks the line up from wherever it is
 function step(now) {
   const dt = Math.min((now - last) / 1000, 1 / 30) / 2, w = 18; last = now;
   let moving = false;
-  for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) {
+  for (let s = 0; s < 2; s++) for (let i = 0; i < x.length; i++) {
     v[i] += (w * w * (goal[i] - x[i]) - 2 * w * v[i]) * dt; x[i] += v[i] * dt;
     if (Math.abs(goal[i] - x[i]) > .1 || Math.abs(v[i]) > .1) moving = true;
   }
@@ -419,16 +437,15 @@ function step(now) {
 function pick() {
   const b = +range.value, late = b === LATE;
   [...farm.children].forEach((li, i) => li.classList.toggle('on', i + 1 === b));
-  goal = water(b);
-  const day = goal.slice(-12).reduce((a, y) => a + y * 2, 0), n = y => Math.round(y).toLocaleString('en-CA');
-  range.setAttribute('aria-valuetext', 'Barn ' + b + (late ? ', readings are late' : ''));
+  const f = flock(b), d = f.age - 1, off = Math.round(f.bird[d] * 1.12 - f.line[d]);
+  goal = flat(f);
+  range.setAttribute('aria-valuetext', 'Barn ' + b);
   out('name').textContent = 'Barn ' + b;
-  out('water').textContent = late ? 'Late' : n(day) + ' L';
-  out('feed').textContent = late ? 'Late' : n(day / 1.8) + ' kg';
-  out('uni').textContent = 78 + b * 7 % 11 + '%';
-  const note = $('.note');
-  note.classList.toggle('late', late);
-  note.textContent = late ? 'No reading for 10 hours. Check the sensor in barn 13.' : 'A small model of the dashboard, not live farm data.';
+  out('line').textContent = late ? 'No reading' : Math.round(f.line[d]) + ' mm';
+  out('bird').textContent = late ? 'No reading' : Math.round(f.bird[d]) + ' mm';
+  out('uni').textContent = late ? 'No reading' : 78 + b * 7 % 11 + '%';
+  $('.note').textContent = late ? 'No reading for 10 hours. Check the camera in barn 13.'
+    : `Day ${f.age}. ` + (off > 10 ? `Raise the line ${off} mm.` : off < -10 ? `Lower the line ${-off} mm.` : 'The line is at a good height.');
   if (reduce.matches) { x = goal.slice(); draw(); }
   else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
 }
